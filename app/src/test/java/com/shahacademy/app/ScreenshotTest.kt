@@ -1,0 +1,153 @@
+package com.shahacademy.app
+
+import android.app.Activity
+import android.widget.EditText
+import androidx.recyclerview.widget.RecyclerView
+import androidx.test.core.app.ActivityScenario
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.viewpager2.widget.ViewPager2
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.shahacademy.app.ui.SplashActivity
+import com.shahacademy.app.ui.auth.AuthActivity
+import com.shahacademy.app.ui.home.MainActivity
+import com.shahacademy.app.ui.onboarding.OnboardingActivity
+import com.shahacademy.app.ui.setup.SetupActivity
+import com.shahacademy.app.utils.AppPrefs
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
+import java.util.concurrent.TimeUnit
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w375dp-h812dp-port-xxhdpi")
+class ScreenshotTest {
+
+    private fun settle(view: android.view.View) {
+        view.clearAnimation()
+        if (view is android.view.ViewGroup) {
+            view.layoutAnimation = null
+            for (i in 0 until view.childCount) settle(view.getChildAt(i))
+        }
+    }
+
+    private fun shot(activity: Activity, name: String) {
+        settle(activity.window.decorView)
+        activity.window.decorView.captureRoboImage("build/outputs/roborazzi/$name.png")
+    }
+
+    private fun idle(ms: Long) = ShadowLooper.idleMainLooper(ms, TimeUnit.MILLISECONDS)
+
+    private fun waitReal(ms: Long) {
+        val end = System.currentTimeMillis() + ms
+        while (System.currentTimeMillis() < end) {
+            Thread.sleep(40)
+            idle(40)
+        }
+        idle(600)
+    }
+
+    private fun <A : Activity> ActivityScenario<A>.act(block: (A) -> Unit) = onActivity { block(it) }
+
+    private fun <T : android.view.View> Activity.view(id: Int): T = findViewById(id)
+
+    private fun RecyclerView.clickAt(position: Int) {
+        findViewHolderForAdapterPosition(position)!!.itemView.performClick()
+    }
+
+    @Test
+    fun splash() {
+        ActivityScenario.launch(SplashActivity::class.java).use { s ->
+            idle(1000)
+            s.act { shot(it, "01_splash_white") }
+            idle(1400)
+            s.act { shot(it, "02_splash_green") }
+        }
+    }
+
+    @Test
+    fun onboarding() {
+        ActivityScenario.launch(OnboardingActivity::class.java).use { s ->
+            idle(2500)
+            s.act { shot(it, "03_onboarding_1") }
+            for (page in 1..2) {
+                s.act { it.view<ViewPager2>(R.id.vpHero).setCurrentItem(page, true) }
+                idle(2500)
+                s.act { shot(it, "0${3 + page}_onboarding_${page + 1}") }
+            }
+        }
+    }
+
+    @Test
+    fun authSignupFlow() {
+        ActivityScenario.launch(AuthActivity::class.java).use { s ->
+            idle(1500)
+            s.act { shot(it, "06_auth_create_account") }
+            s.act { it.view<android.view.View>(R.id.btnGoogleSignup).performClick() }
+            waitReal(2500)
+            s.act { it.findViewById<android.view.View>(R.id.phoneVerify).findViewById<EditText>(R.id.etPhone).setText("3001234567") }
+            idle(800)
+            s.act { shot(it, "07_auth_verify_phone") }
+            s.act { it.view<android.view.View>(R.id.btnVerifySend).performClick() }
+            waitReal(2500)
+            s.act { it.findViewById<android.view.View>(R.id.otpVerify).findViewById<EditText>(R.id.etCode).setText("482") }
+            idle(800)
+            s.act { shot(it, "08_auth_verify_code") }
+        }
+    }
+
+    @Test
+    fun authLoginFlow() {
+        ActivityScenario.launch(AuthActivity::class.java).use { s ->
+            idle(1500)
+            s.act { it.view<android.view.View>(R.id.tvGoLogin).performClick() }
+            idle(800)
+            s.act { it.findViewById<android.view.View>(R.id.phoneLogin).findViewById<EditText>(R.id.etPhone).setText("3001234567") }
+            idle(500)
+            s.act { shot(it, "09_auth_login") }
+            s.act { it.view<android.view.View>(R.id.btnLoginSend).performClick() }
+            waitReal(2500)
+            s.act { it.findViewById<android.view.View>(R.id.otpLogin).findViewById<EditText>(R.id.etCode).setText("482163") }
+            idle(800)
+            s.act { shot(it, "10_auth_welcome_back") }
+        }
+    }
+
+    @Test
+    fun setupFlow() {
+        ActivityScenario.launch(SetupActivity::class.java).use { s ->
+            waitReal(2500)
+            idle(1500)
+            s.act { it.view<RecyclerView>(R.id.rvCommissions).clickAt(0) }
+            idle(800)
+            s.act { shot(it, "11_setup_commission") }
+            s.act { it.view<android.view.View>(R.id.btnContinue).performClick() }
+            idle(1500)
+            s.act { it.view<RecyclerView>(R.id.rvPosts).clickAt(1) }
+            idle(800)
+            s.act { shot(it, "12_setup_posts") }
+            s.act { it.view<android.view.View>(R.id.btnContinue).performClick() }
+            idle(1500)
+            s.act { it.view<RecyclerView>(R.id.rvSources).clickAt(0) }
+            idle(800)
+            s.act { shot(it, "13_setup_hear_about") }
+            s.act { it.view<android.view.View>(R.id.btnContinue).performClick() }
+            idle(500)
+            assertTrue(AppPrefs.isSetupCompleted)
+            assertTrue(AppPrefs.postTitle == "Sub Inspector")
+        }
+    }
+
+    @Test
+    fun home() {
+        AppPrefs.commissionCode = "PPSC"
+        AppPrefs.postTitle = "Sub Inspector"
+        ActivityScenario.launch(MainActivity::class.java).use { s ->
+            idle(1200)
+            s.act { shot(it, "14_home") }
+        }
+    }
+}

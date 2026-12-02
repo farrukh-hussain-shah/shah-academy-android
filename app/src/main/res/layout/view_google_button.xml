@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/googleRoot"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_45sdp"
+    android:background="@drawable/bg_button_outline"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:stateListAnimator="@animator/press_scale">
+
+    <FrameLayout
+        android:layout_width="@dimen/_18sdp"
+        android:layout_height="@dimen/_18sdp">
+
+        <ImageView
+            android:id="@+id/ivGoogle"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_google" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progressGoogle"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="true"
+            android:visibility="invisible"
+            app:indicatorColor="@color/primary"
+            app:indicatorSize="@dimen/_16sdp"
+            app:trackThickness="2dp"
+            xmlns:app="http://schemas.android.com/apk/res-auto" />
+    </FrameLayout>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/tvGoogle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:fontFamily="@font/font_semi_bold"
+        android:text="@string/continue_google"
+        android:textColor="@color/textColor"
+        android:textSize="@dimen/_13ssp" />
+</LinearLayout>

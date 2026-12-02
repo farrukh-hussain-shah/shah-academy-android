@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#0B6B57</color>
+    <color name="brandBg">#0E6B55</color>
+    <color name="primaryTint">#EAF4F1</color>
+    <color name="primaryTintStrong">#D5EAE3</color>
+    <color name="amber">#F5C451</color>
+    <color name="red">#DC2626</color>
+
+    <color name="textColor">#14201D</color>
+    <color name="textHeading">#111827</color>
+    <color name="textSecondary">#5B6B66</color>
+    <color name="textMuted">#5B6472</color>
+    <color name="textHint">#8A9893</color>
+
+    <color name="border">#DDE4E1</color>
+    <color name="borderStrong">#C9D1CE</color>
+    <color name="radioOff">#AAB7B2</color>
+    <color name="iconBg">#F1F4F3</color>
+    <color name="handle">#D5DBE3</color>
+    <color name="inputBg">#F7F8F9</color>
+    <color name="otpEmpty">#E2E6EB</color>
+    <color name="disabledBg">#E8ECEF</color>
+    <color name="disabledText">#6B7480</color>
+    <color name="background">#FFFFFF</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="white85">#D9FFFFFF</color>
+    <color name="white14">#24FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+</resources>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <GridLayout
+        android:id="@+id/grid"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_28sdp"
+        android:clipChildren="false"
+        android:columnCount="2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout
+            android:id="@+id/tile1"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_90sdp"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/_5sdp"
+            android:background="@drawable/bg_card_white_lg"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="@dimen/_11sdp">
+
+            <FrameLayout
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
+                android:background="@drawable/bg_icon_box_tint">
+
+                <ImageView
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_feat_papers" />
+            </FrameLayout>
+
+            <Space
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/font_semi_bold"
+                android:text="@string/feat_papers"
+                android:textColor="@color/textHeading"
+                android:textSize="@dimen/_13ssp" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:text="@string/feat_papers_sub"
+                android:textColor="@color/textMuted"
+                android:textSize="@dimen/_10ssp" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/tile2"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_90sdp"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/_5sdp"
+            android:background="@drawable/bg_card_white_lg"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="@dimen/_11sdp">
+
+            <FrameLayout
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
+                android:background="@drawable/bg_icon_box_tint">
+
+                <ImageView
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_feat_timer" />
+            </FrameLayout>
+
+            <Space
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/font_semi_bold"
+                android:text="@string/feat_mock"
+                android:textColor="@color/textHeading"
+                android:textSize="@dimen/_13ssp" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:text="@string/feat_mock_sub"
+                android:textColor="@color/textMuted"
+                android:textSize="@dimen/_10ssp" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/tile3"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_90sdp"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/_5sdp"
+            android:background="@drawable/bg_card_white_lg"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="@dimen/_11sdp">
+
+            <FrameLayout
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
+                android:background="@drawable/bg_icon_box_tint">
+
+                <ImageView
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_feat_video" />
+            </FrameLayout>
+
+            <Space
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/font_semi_bold"
+                android:text="@string/feat_lectures"
+                android:textColor="@color/textHeading"
+                android:textSize="@dimen/_13ssp" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:text="@string/feat_lectures_sub"
+                android:textColor="@color/textMuted"
+                android:textSize="@dimen/_10ssp" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/tile4"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_90sdp"
+            android:layout_columnWeight="1"
+            android:layout_margin="@dimen/_5sdp"
+            android:background="@drawable/bg_card_white_lg"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="@dimen/_11sdp">
+
+            <FrameLayout
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
+                android:background="@drawable/bg_icon_box_tint">
+
+                <ImageView
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_feat_bulb" />
+            </FrameLayout>
+
+            <Space
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/font_semi_bold"
+                android:text="@string/feat_explain"
+                android:textColor="@color/textHeading"
+                android:textSize="@dimen/_13ssp" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:text="@string/feat_explain_sub"
+                android:textColor="@color/textMuted"
+                android:textSize="@dimen/_10ssp" />
+        </LinearLayout>
+    </GridLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

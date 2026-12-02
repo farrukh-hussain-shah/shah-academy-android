@@ -1,0 +1,96 @@
+{
+  "commissions": [
+    {
+      "id": 1,
+      "code": "PPSC",
+      "name": "Punjab Public Service Commission",
+      "logo": "ic_logo_ppsc",
+      "posts": [
+        { "id": 101, "title": "Assistant Commissioner" },
+        { "id": 102, "title": "Sub Inspector" },
+        { "id": 103, "title": "Assistant" },
+        { "id": 104, "title": "Lecturer" },
+        { "id": 105, "title": "Tehsildar" },
+        { "id": 106, "title": "Naib Tehsildar" },
+        { "id": 107, "title": "Inspector" },
+        { "id": 108, "title": "Excise & Taxation Inspector" },
+        { "id": 109, "title": "Junior Clerk" },
+        { "id": 110, "title": "Educator" }
+      ]
+    },
+    {
+      "id": 2,
+      "code": "KPPSC",
+      "name": "Khyber Pakhtunkhwa Public Service Commission",
+      "logo": "ic_logo_kppsc",
+      "posts": [
+        { "id": 201, "title": "Provincial Management Service" },
+        { "id": 202, "title": "Assistant Sub Inspector" },
+        { "id": 203, "title": "Lecturer" },
+        { "id": 204, "title": "Tehsildar" },
+        { "id": 205, "title": "Naib Tehsildar" },
+        { "id": 206, "title": "Assistant Director" },
+        { "id": 207, "title": "Subject Specialist" }
+      ]
+    },
+    {
+      "id": 3,
+      "code": "SPSC",
+      "name": "Sindh Public Service Commission",
+      "logo": "ic_logo_spsc",
+      "posts": [
+        { "id": 301, "title": "Combined Competitive Exam (CCE)" },
+        { "id": 302, "title": "Assistant Sub Inspector" },
+        { "id": 303, "title": "Lecturer" },
+        { "id": 304, "title": "Mukhtiarkar" },
+        { "id": 305, "title": "Assistant Engineer" },
+        { "id": 306, "title": "Excise Inspector" }
+      ]
+    },
+    {
+      "id": 4,
+      "code": "BPSC",
+      "name": "Balochistan Public Service Commission",
+      "logo": "ic_logo_bpsc",
+      "posts": [
+        { "id": 401, "title": "Combined Competitive Exam" },
+        { "id": 402, "title": "Naib Tehsildar" },
+        { "id": 403, "title": "Lecturer" },
+        { "id": 404, "title": "Inspector" },
+        { "id": 405, "title": "Assistant" }
+      ]
+    },
+    {
+      "id": 5,
+      "code": "AJKPSC",
+      "name": "Azad Jammu & Kashmir Public Service Commission",
+      "logo": "ic_logo_ajkpsc",
+      "posts": [
+        { "id": 501, "title": "Assistant Commissioner" },
+        { "id": 502, "title": "Sub Inspector" },
+        { "id": 503, "title": "Lecturer" },
+        { "id": 504, "title": "Naib Tehsildar" }
+      ]
+    },
+    {
+      "id": 6,
+      "code": "GBPSC",
+      "name": "Gilgit-Baltistan Public Service Commission",
+      "logo": "ic_logo_gbpsc",
+      "posts": [
+        { "id": 601, "title": "Assistant Commissioner" },
+        { "id": 602, "title": "Sub Inspector" },
+        { "id": 603, "title": "Lecturer" },
+        { "id": 604, "title": "Tehsildar" },
+        { "id": 605, "title": "Assistant" }
+      ]
+    }
+  ],
+  "referralSources": [
+    { "id": "youtube", "title": "YouTube", "subtitle": "Video lessons", "icon": "ic_src_youtube" },
+    { "id": "facebook", "title": "Facebook", "subtitle": "Community", "icon": "ic_src_facebook" },
+    { "id": "linkedin", "title": "LinkedIn", "subtitle": "Professional", "icon": "ic_src_linkedin" },
+    { "id": "referral", "title": "Referral", "subtitle": "Friend / Classmate", "icon": "ic_src_referral" },
+    { "id": "other", "title": "Other", "subtitle": "Search / Ads", "icon": "ic_src_other" }
+  ]
+}

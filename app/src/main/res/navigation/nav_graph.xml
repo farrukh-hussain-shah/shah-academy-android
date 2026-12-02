@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+    <fragment android:id="@+id/homeFragment" android:name="com.shahacademy.app.ui.home.fragments.HomeFragment" android:label="@string/nav_home" />
+    <fragment android:id="@+id/coursesFragment" android:name="com.shahacademy.app.ui.home.fragments.CoursesFragment" android:label="@string/nav_courses" />
+    <fragment android:id="@+id/practiceFragment" android:name="com.shahacademy.app.ui.home.fragments.PracticeFragment" android:label="@string/nav_practice" />
+    <fragment android:id="@+id/profileFragment" android:name="com.shahacademy.app.ui.home.fragments.ProfileFragment" android:label="@string/nav_profile" />
+</navigation>

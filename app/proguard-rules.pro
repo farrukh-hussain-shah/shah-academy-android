@@ -1,0 +1,2 @@
+-keep class com.shahacademy.app.data.model.** { *; }
+-keepattributes Signature, *Annotation*

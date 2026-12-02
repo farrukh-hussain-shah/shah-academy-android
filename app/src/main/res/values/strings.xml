@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name">Shah Academy</string>
+    <string name="app_name_caps">SHAH ACADEMY</string>
+    <string name="tagline">Learning, made simple.</string>
+
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="get_started">Get Started</string>
+    <string name="continue_text">Continue</string>
+    <string name="back">Back</string>
+
+    <string name="onb_title_1">Learn from top educators</string>
+    <string name="onb_body_1">Video lectures by experienced teachers, made for your exam.</string>
+    <string name="onb_title_2">Every MCQ, explained</string>
+    <string name="onb_body_2">Don’t just see the right answer. Understand why it’s right, for every question.</string>
+    <string name="onb_title_3">Everything in one app</string>
+    <string name="onb_body_3">Past papers, mock tests, lectures and explanations. All in one place, at a low cost.</string>
+    <string name="top_educator">Top educator</string>
+    <string name="video_lectures">Video lectures</string>
+    <string name="educator_name">Sir Saad Jamal</string>
+    <string name="educator_meta">Maths · 18 years</string>
+    <string name="mcq_counter">QUESTION 7 OF 100</string>
+    <string name="mcq_question">Who was the first Governor General of Pakistan?</string>
+    <string name="mcq_a">Liaquat Ali Khan</string>
+    <string name="mcq_b">Muhammad Ali Jinnah</string>
+    <string name="mcq_c">Iskander Mirza</string>
+    <string name="view_explanation">View explanation</string>
+    <string name="feat_papers">Past Papers</string>
+    <string name="feat_papers_sub">Solved, year-wise</string>
+    <string name="feat_mock">Mock Tests</string>
+    <string name="feat_mock_sub">Timed practice</string>
+    <string name="feat_lectures">Lectures</string>
+    <string name="feat_lectures_sub">By top educators</string>
+    <string name="feat_explain">Explanations</string>
+    <string name="feat_explain_sub">For every MCQ</string>
+
+    <string name="create_account">Create your account</string>
+    <string name="create_account_body">Sign up with your Google account to get started.</string>
+    <string name="continue_google">Continue with Google</string>
+    <string name="have_account">Already have an account?</string>
+    <string name="log_in">Log in</string>
+    <string name="no_account">Don’t have an account?</string>
+    <string name="sign_up">Sign up</string>
+    <string name="terms_line">By continuing, you agree to our %1$s and %2$s.</string>
+    <string name="terms">Terms of Service</string>
+    <string name="privacy">Privacy Policy</string>
+    <string name="login_title">Log in to your account</string>
+    <string name="login_body">Enter your phone number and we’ll send you a code.</string>
+    <string name="verify_title">Verify your phone number</string>
+    <string name="verify_body">Enter your mobile number and we’ll send you a 6-digit code by SMS.</string>
+    <string name="phone_number">Phone number</string>
+    <string name="phone_hint">300 1234567</string>
+    <string name="country_code">PK</string>
+    <string name="dial_code">+92</string>
+    <string name="send_code">Send code</string>
+    <string name="sms_rates">Standard SMS rates may apply.</string>
+    <string name="or">or</string>
+    <string name="change">Change</string>
+    <string name="enter_code">Enter the 6-digit code</string>
+    <string name="resend_in">Resend in %1$s</string>
+    <string name="resend_now">Resend code</string>
+    <string name="no_code">Didn’t get the code?</string>
+    <string name="verify">Verify</string>
+    <string name="welcome_back">Welcome back</string>
+    <string name="code_sent_to">Enter the 6-digit code sent to</string>
+    <string name="edit">Edit</string>
+    <string name="invalid_phone">Enter a valid mobile number</string>
+    <string name="code_sent">Code sent</string>
+
+    <string name="step_of">STEP %1$d OF %2$d</string>
+    <string name="commission_title">Which exam are you preparing for?</string>
+    <string name="commission_body">Choose your provincial examination commission to personalize your preparation.</string>
+    <string name="posts_title">What are you preparing for?</string>
+    <string name="posts_body">Showing posts for %1$s.</string>
+    <string name="search_posts">Search posts</string>
+    <string name="no_posts">No posts match your search</string>
+    <string name="preparation_pill">%1$s Preparation</string>
+    <string name="hear_title">How did you hear about Shah Academy?</string>
+    <string name="hear_body">Help us understand how you discovered us.</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_courses">Courses</string>
+    <string name="nav_practice">Practice</string>
+    <string name="nav_profile">Profile</string>
+    <string name="home_greeting">You’re all set</string>
+    <string name="home_body">Preparing for %1$s · %2$s</string>
+    <string name="placeholder_body">This screen will be built from the design files.</string>
+
+    <string name="no_internet">No internet connection</string>
+    <string name="no_internet_body">Please check your connection and try again.</string>
+    <string name="try_again">Try again</string>
+    <string name="checking">Checking…</string>
+    <string name="still_no_internet_connection">Still no internet connection</string>
+    <string name="something_wrong">Something went wrong. Please try again.</string>
+</resources>
