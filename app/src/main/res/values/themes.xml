@@ -61,15 +61,15 @@
     </style>
 
     <style name="Text.ScreenTitle" parent="">
-        <item name="android:textSize">@dimen/_22ssp</item>
+        <item name="android:textSize">@dimen/_23ssp</item>
         <item name="android:textColor">@color/textColor</item>
         <item name="android:fontFamily">@font/font_bold</item>
-        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:letterSpacing">-0.01</item>
         <item name="android:lineSpacingMultiplier">1.08</item>
     </style>
 
     <style name="Text.ScreenBody" parent="">
-        <item name="android:textSize">@dimen/_12ssp</item>
+        <item name="android:textSize">@dimen/_13ssp</item>
         <item name="android:textColor">@color/textSecondary</item>
         <item name="android:fontFamily">@font/font_regular</item>
         <item name="android:lineSpacingMultiplier">1.2</item>

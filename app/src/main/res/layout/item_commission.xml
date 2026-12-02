@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/card"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/_104sdp"
+    android:layout_height="@dimen/_108sdp"
     android:layout_margin="@dimen/_5sdp"
     android:stateListAnimator="@animator/press_scale"
     app:cardBackgroundColor="@color/white"

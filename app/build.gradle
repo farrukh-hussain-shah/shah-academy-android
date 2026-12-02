@@ -47,6 +47,7 @@ android {
             includeAndroidResources = true
             all {
                 systemProperty "roborazzi.test.record", "true"
+                outputs.dir(file("build/outputs/roborazzi"))
             }
         }
     }
@@ -88,3 +89,5 @@ dependencies {
     androidTestImplementation libs.androidx.test.runner
     androidTestImplementation libs.androidx.espresso.core
 }
+
+apply from: rootProject.file("gradle/design-match.gradle")

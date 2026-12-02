@@ -28,6 +28,8 @@ import kotlin.math.max
 class SplashActivity : BaseActivity<ActivitySplashBinding>(ActivitySplashBinding::inflate) {
 
     override val watchNetwork = false
+    override val applyTopInset = false
+    override val applyBottomInset = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,7 +83,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>(ActivitySplashBinding
         cardLogo.animate().scaleX(1.06f).scaleY(1.06f).setDuration(260).withEndAction {
             cardLogo.animate().scaleX(1f).scaleY(1f).setDuration(420).setInterpolator(OvershootInterpolator(2f)).start()
         }.start()
-        root.postDelayed({ setStatusBarLight(false) }, 220)
+        root.postDelayed({ setSystemBarsLight(false) }, 220)
     }
 
     private fun route() {

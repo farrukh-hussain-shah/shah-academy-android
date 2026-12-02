@@ -29,10 +29,13 @@ SHAH_API_KEY=...
 
 ## UI checks
 
-Screens are rendered on the JVM with Robolectric + Roborazzi at the design size (375×812 dp):
+Screens are rendered on the JVM with Robolectric + Roborazzi at the design size (375×812 dp) and compared
+pixel by pixel with `design/reference/`:
 
 ```
-./gradlew testDebugUnitTest
+./gradlew testDebugUnitTest designMatch
 ```
 
-Screenshots are written to `app/build/outputs/roborazzi/`.
+See [docs/SCREENS.md](docs/SCREENS.md) for every screen next to its design. The GitHub Action
+(`.github/workflows/android-ui.yml`) runs the same checks on every push, writes the match table to the run
+summary and uploads screenshots, comparisons and the debug APK as the `ui-screens` artifact.

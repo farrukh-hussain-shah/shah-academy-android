@@ -1,7 +1,12 @@
 package com.shahacademy.app
 
 import android.app.Activity
+import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -19,6 +24,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
+import java.io.File
 import java.util.concurrent.TimeUnit
 
 @RunWith(AndroidJUnit4::class)
@@ -29,14 +35,31 @@ class ScreenshotTest {
     private fun settle(view: android.view.View) {
         view.clearAnimation()
         if (view is android.view.ViewGroup) {
+            androidx.transition.TransitionManager.endTransitions(view)
             view.layoutAnimation = null
             for (i in 0 until view.childCount) settle(view.getChildAt(i))
         }
     }
 
+    private fun deviceInsets(activity: Activity) {
+        val root = activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0)
+        val density = activity.resources.displayMetrics.density
+        val insets = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.of(0, (STATUS_BAR_DP * density).toInt(), 0, (NAV_BAR_DP * density).toInt()))
+            .build()
+        ViewCompat.dispatchApplyWindowInsets(root, insets)
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(root.width, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(root.height, View.MeasureSpec.EXACTLY)
+        )
+        root.layout(root.left, root.top, root.right, root.bottom)
+    }
+
     private fun shot(activity: Activity, name: String) {
+        deviceInsets(activity)
         settle(activity.window.decorView)
-        activity.window.decorView.captureRoboImage("build/outputs/roborazzi/$name.png")
+        val file = File("build/outputs/roborazzi/$name.png")
+        activity.window.decorView.captureRoboImage(file.path)
     }
 
     private fun idle(ms: Long) = ShadowLooper.idleMainLooper(ms, TimeUnit.MILLISECONDS)
@@ -51,6 +74,11 @@ class ScreenshotTest {
     }
 
     private fun <A : Activity> ActivityScenario<A>.act(block: (A) -> Unit) = onActivity { block(it) }
+
+    companion object {
+        private const val STATUS_BAR_DP = 44
+        private const val NAV_BAR_DP = 8
+    }
 
     private fun <T : android.view.View> Activity.view(id: Int): T = findViewById(id)
 

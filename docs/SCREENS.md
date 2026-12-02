@@ -1,0 +1,77 @@
+# Screens: design vs app
+
+Every image is **Design | App | Diff**. In the diff, gray means the pixel matches the design and red means it differs.
+The top 44 dp (phone status bar) is ignored in the score.
+
+App screenshots are rendered by the UI tests (Robolectric + Roborazzi) at the design size, 375 × 812 dp,
+with a 44 dp status bar. The GitHub Action re-runs this on every push and fails if any screen drops below 85 %.
+
+| # | Screen | Match |
+|---|---|---|
+| 01 | Splash (white) | 97.6% |
+| 02 | Splash (green) | 99.0% |
+| 03 | Onboarding 1, Top educators | 87.1% |
+| 04 | Onboarding 2, Every MCQ explained | 88.6% |
+| 05 | Onboarding 3, Everything in one app | 89.5% |
+| 06 | Create your account | 90.1% |
+| 07 | Verify your phone number | 91.9% |
+| 08 | Enter the 6-digit code | 91.4% |
+| 09 | Log in to your account | 91.0% |
+| 10 | Welcome back | 94.1% |
+| 11 | Step 1, Commission | 90.0% |
+| 12 | Step 2, Posts | 93.0% |
+| 13 | Step 3, How did you hear | 93.5% |
+| 14 | Home (placeholder, no design yet) | – |
+
+Most of the remaining red is anti-aliasing on text edges, the fake status bar icons in the design, and a few dp of
+size difference because `sdp`/`ssp` scale in 30 dp steps.
+
+## 01 Splash (white)
+![01](screens/01_splash_white.png)
+
+## 02 Splash (green)
+![02](screens/02_splash_green.png)
+
+## 03 Onboarding 1
+![03](screens/03_onboarding_1.png)
+
+## 04 Onboarding 2
+![04](screens/04_onboarding_2.png)
+
+## 05 Onboarding 3
+![05](screens/05_onboarding_3.png)
+
+## 06 Create your account
+![06](screens/06_auth_create_account.png)
+
+## 07 Verify your phone number
+![07](screens/07_auth_verify_phone.png)
+
+## 08 Enter the 6-digit code
+![08](screens/08_auth_verify_code.png)
+
+## 09 Log in to your account
+![09](screens/09_auth_login.png)
+
+## 10 Welcome back
+![10](screens/10_auth_welcome_back.png)
+
+## 11 Step 1, Commission
+![11](screens/11_setup_commission.png)
+
+## 12 Step 2, Posts
+![12](screens/12_setup_posts.png)
+
+## 13 Step 3, How did you hear
+![13](screens/13_setup_hear_about.png)
+
+## 14 Home (placeholder)
+<img src="screens/14_home.png" width="375">
+
+## Run locally
+
+```
+./gradlew testDebugUnitTest designMatch
+```
+
+Results: `app/build/outputs/roborazzi/` (screenshots) and `app/build/outputs/design-match/` (comparisons and `report.md`).

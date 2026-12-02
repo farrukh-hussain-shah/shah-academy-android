@@ -7,8 +7,8 @@
 
     <View
         android:id="@+id/circle"
-        android:layout_width="@dimen/_227sdp"
-        android:layout_height="@dimen/_227sdp"
+        android:layout_width="@dimen/_236sdp"
+        android:layout_height="@dimen/_236sdp"
         android:layout_marginBottom="-21dp"
         android:background="@drawable/bg_hero_circle"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -17,8 +17,8 @@
 
     <ImageView
         android:id="@+id/ivEducator"
-        android:layout_width="@dimen/_154sdp"
-        android:layout_height="@dimen/_268sdp"
+        android:layout_width="@dimen/_162sdp"
+        android:layout_height="@dimen/_282sdp"
         android:importantForAccessibility="no"
         android:scaleType="fitEnd"
         android:src="@drawable/img_educator"
