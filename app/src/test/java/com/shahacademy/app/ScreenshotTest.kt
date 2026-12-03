@@ -181,13 +181,6 @@ class ScreenshotTest {
         AppPrefs.commissionCode = "PPSC"
         AppPrefs.postTitle = "Sub Inspector"
         ActivityScenario.launch(MainActivity::class.java).use { s ->
-            val end = System.currentTimeMillis() + 15000
-            var loaded = false
-            while (!loaded && System.currentTimeMillis() < end) {
-                Thread.sleep(40)
-                idle(40)
-                s.act { loaded = it.view<RecyclerView>(R.id.rvPrepare).childCount > 0 }
-            }
             idle(1200)
             s.act { shot(it, "14_home") }
         }

@@ -21,7 +21,7 @@ with a 44 dp status bar. The GitHub Action re-runs this on every push and fails 
 | 11 | Step 1, Commission | 87.2% |
 | 12 | Step 2, Posts | 91.9% |
 | 13 | Step 3, How did you hear | 90.7% |
-| 14 | Home (Home — Refined) | 90.6% |
+| 14 | Home (placeholder, no design yet) | – |
 
 Most of the remaining red is anti-aliasing on text edges, the fake status bar icons in the design, and a few dp of
 size difference because `sdp`/`ssp` scale in 30 dp steps.
@@ -65,8 +65,8 @@ size difference because `sdp`/`ssp` scale in 30 dp steps.
 ## 13 Step 3, How did you hear
 ![13](screens/13_setup_hear_about.png)
 
-## 14 Home
-![14](screens/14_home.png)
+## 14 Home (placeholder)
+<img src="screens/14_home.png" width="375">
 
 ## Run locally
 

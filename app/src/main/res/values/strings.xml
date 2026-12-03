@@ -82,11 +82,6 @@
     <string name="nav_courses">Courses</string>
     <string name="nav_practice">Practice</string>
     <string name="nav_profile">Profile</string>
-    <string name="premium">Premium</string>
-    <string name="your_subjects">Your Subjects</string>
-    <string name="see_all">See All</string>
-    <string name="prepare">Prepare</string>
-    <string name="commission_post">%1$s  •  %2$s</string>
     <string name="home_greeting">You’re all set</string>
     <string name="home_body">Preparing for %1$s · %2$s</string>
     <string name="placeholder_body">This screen will be built from the design files.</string>
