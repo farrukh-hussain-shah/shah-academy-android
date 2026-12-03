@@ -93,7 +93,7 @@ class DeviceScreensTest {
         click(R.id.btnContinue)
 
         waitFor(R.id.bottomNavigation)
-        Thread.sleep(1200)
+        Thread.sleep(3800)
         shot("14_home")
     }
 

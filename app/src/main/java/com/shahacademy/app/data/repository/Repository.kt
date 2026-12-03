@@ -17,6 +17,8 @@ class Repository(private val api: ApiService = NetworkModule.api) {
 
     fun getOnboardingData() = call { api.getOnboardingData() }
 
+    fun getHome() = call { api.getHome() }
+
     fun googleSignIn(idToken: String) = call { api.googleSignIn(GoogleSignInRequest(idToken)) }
 
     fun sendOtp(phone: String) = call { api.sendOtp(SendOtpRequest(phone)) }

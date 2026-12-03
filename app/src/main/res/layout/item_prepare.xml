@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_120sdp"
+    android:padding="@dimen/_5sdp">
+
+    <LinearLayout
+        android:id="@+id/card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_card_outline"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/_11sdp"
+        android:paddingTop="@dimen/_12sdp"
+        android:stateListAnimator="@animator/press_scale">
+
+        <FrameLayout
+            android:id="@+id/iconBox"
+            android:layout_width="@dimen/_32sdp"
+            android:layout_height="@dimen/_32sdp"
+            android:background="@drawable/bg_icon_box_lg">
+
+            <ImageView
+                android:id="@+id/ivIcon"
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_13sdp"
+            android:fontFamily="@font/font_semi_bold"
+            android:maxLines="1"
+            android:textColor="@color/textColor"
+            android:textSize="@dimen/_14ssp" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:lineSpacingMultiplier="1.1"
+            android:maxLines="2"
+            android:textColor="@color/textSecondary"
+            android:textSize="@dimen/_10ssp" />
+    </LinearLayout>
+</FrameLayout>

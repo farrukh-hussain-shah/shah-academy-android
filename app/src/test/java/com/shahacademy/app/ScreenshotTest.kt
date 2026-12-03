@@ -206,11 +206,19 @@ class ScreenshotTest {
     }
 
     @Test
+    @Config(qualifiers = "w375dp-h1025dp-port-xxhdpi")
     fun home() {
         AppPrefs.commissionCode = "PPSC"
         AppPrefs.postTitle = "Sub Inspector"
         ActivityScenario.launch(MainActivity::class.java).use { s ->
-            idle(1200)
+            val end = System.currentTimeMillis() + 15000
+            var loaded = false
+            while (!loaded && System.currentTimeMillis() < end) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { loaded = it.view<RecyclerView>(R.id.rvPrepare).childCount > 0 }
+            }
+            idle(1500)
             s.act { shot(it, "14_home") }
         }
     }

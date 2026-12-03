@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card"
+    android:layout_width="@dimen/_110sdp"
+    android:layout_height="@dimen/_150sdp"
+    android:layout_marginEnd="@dimen/_10sdp"
+    android:background="@drawable/bg_card_outline"
+    android:orientation="vertical"
+    android:padding="@dimen/_4sdp"
+    android:stateListAnimator="@animator/press_scale">
+
+    <FrameLayout
+        android:id="@+id/art"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_86sdp"
+        android:background="@drawable/bg_subject_art"
+        android:clipToOutline="true">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvCode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:fontFamily="@font/font_bold"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.04"
+            android:textColor="#CFE6DE"
+            android:textSize="@dimen/_37ssp" />
+
+        <FrameLayout
+            android:layout_width="@dimen/_80sdp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_23sdp">
+
+            <View
+                android:id="@+id/arch"
+                android:layout_width="@dimen/_59sdp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/_17sdp"
+                android:background="@drawable/bg_subject_arch" />
+
+            <ImageView
+                android:id="@+id/ivTeacher"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_78sdp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="-1dp"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/tvName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_6sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/font_semi_bold"
+        android:lineSpacingMultiplier="1.05"
+        android:maxLines="2"
+        android:textColor="@color/textColor"
+        android:textSize="@dimen/_12ssp" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/tvTeacher"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_6sdp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:maxLines="1"
+        android:textColor="@color/textSecondary"
+        android:textSize="@dimen/_10ssp" />
+</LinearLayout>

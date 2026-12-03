@@ -11,6 +11,8 @@ import com.shahacademy.app.databinding.ActivityMainBinding
 class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::inflate) {
 
     override val applyBottomInset = false
+    override val applyTopInset = false
+    override val lightStatusBar = false
 
     private lateinit var navController: NavController
 
@@ -35,6 +37,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
         }
         navController.addOnDestinationChangedListener { _, dest, _ ->
             binding.bottomNavigation.menu.findItem(dest.id)?.isChecked = true
+            setStatusBarLight(dest.id != R.id.homeFragment)
         }
     }
 }

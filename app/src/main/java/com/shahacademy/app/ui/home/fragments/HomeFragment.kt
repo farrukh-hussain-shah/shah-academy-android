@@ -1,0 +1,154 @@
+package com.shahacademy.app.ui.home.fragments
+
+import android.os.Bundle
+import android.view.View
+import android.view.animation.AnimationUtils
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.viewpager2.widget.ViewPager2
+import com.shahacademy.app.R
+import com.shahacademy.app.base.BaseFragment
+import com.shahacademy.app.data.model.response.home.HomeResponse
+import com.shahacademy.app.data.viewmodel.HomeViewModel
+import com.shahacademy.app.databinding.FragmentHomeBinding
+import com.shahacademy.app.ui.extensions.enterUp
+import com.shahacademy.app.ui.extensions.hideProgress
+import com.shahacademy.app.ui.extensions.showProgress
+import com.shahacademy.app.ui.extensions.setDebouncedClickListener
+import com.shahacademy.app.ui.home.fragments.adapters.BannerAdapter
+import com.shahacademy.app.ui.home.fragments.adapters.PrepareAdapter
+import com.shahacademy.app.ui.home.fragments.adapters.SubjectAdapter
+import com.shahacademy.app.ui.setup.SetupActivity
+import com.shahacademy.app.utils.Resource
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlin.math.abs
+
+class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
+
+    private val viewModel: HomeViewModel by viewModels()
+    private val bannerAdapter = BannerAdapter()
+    private val subjectAdapter = SubjectAdapter()
+    private val prepareAdapter = PrepareAdapter()
+    private var autoScroll: Job? = null
+    private var bound = false
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val headerTop = binding.header.paddingTop
+        ViewCompat.setOnApplyWindowInsetsListener(binding.header) { v, insets ->
+            v.updatePadding(top = headerTop + insets.getInsets(WindowInsetsCompat.Type.systemBars()).top)
+            insets
+        }
+
+        binding.tvCommission.text = if (prefs.commissionCode.isNotBlank()) {
+            getString(R.string.commission_post, prefs.commissionCode, prefs.postTitle)
+        } else {
+            getString(R.string.app_name)
+        }
+        binding.pillCommission.setDebouncedClickListener { start<SetupActivity>() }
+
+        setupBanner()
+        binding.rvSubjects.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        binding.rvSubjects.adapter = subjectAdapter
+        binding.rvSubjects.layoutAnimation = AnimationUtils.loadLayoutAnimation(requireContext(), R.anim.layout_slide_in)
+        binding.rvPrepare.layoutManager = GridLayoutManager(requireContext(), 2)
+        binding.rvPrepare.adapter = prepareAdapter
+        binding.rvPrepare.layoutAnimation = AnimationUtils.loadLayoutAnimation(requireContext(), R.anim.layout_rise)
+
+        playHeader()
+        if (savedInstanceState == null) {
+            showProgress()
+            view.postDelayed({ hideProgress() }, DEMO_LOADING_MS)
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.home.collect { res ->
+                    when (res) {
+                        is Resource.Success -> bind(res.data)
+                        is Resource.Error -> toast(getString(R.string.something_wrong))
+                        is Resource.Loading -> Unit
+                    }
+                }
+            }
+        }
+    }
+
+    private fun setupBanner() = with(binding.vpBanner) {
+        adapter = bannerAdapter
+        offscreenPageLimit = 1
+        (getChildAt(0) as? androidx.recyclerview.widget.RecyclerView)?.overScrollMode = View.OVER_SCROLL_NEVER
+        setPageTransformer { page, position ->
+            val a = abs(position).coerceAtMost(1f)
+            page.alpha = 1f - 0.5f * a
+            page.scaleY = 1f - 0.06f * a
+        }
+        registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                binding.dots.select(position)
+            }
+
+            override fun onPageScrollStateChanged(state: Int) {
+                if (state == ViewPager2.SCROLL_STATE_DRAGGING) restartAutoScroll()
+            }
+        })
+    }
+
+    private fun bind(data: HomeResponse) {
+        if (bound) return
+        bound = true
+        val banners = data.banners.orEmpty()
+        bannerAdapter.setItems(banners)
+        binding.dots.setCount(banners.size)
+        subjectAdapter.setItems(data.subjects.orEmpty())
+        prepareAdapter.setItems(data.prepare.orEmpty())
+        binding.rvSubjects.scheduleLayoutAnimation()
+        binding.rvPrepare.scheduleLayoutAnimation()
+        binding.vpBanner.enterUp(duration = 560, distanceDp = 16f)
+        binding.dots.enterUp(delay = 80, duration = 480, distanceDp = 8f)
+        binding.rowSubjects.enterUp(delay = 120, duration = 480, distanceDp = 10f)
+        binding.tvPrepare.enterUp(delay = 220, duration = 480, distanceDp = 10f)
+        restartAutoScroll()
+    }
+
+    private fun restartAutoScroll() {
+        autoScroll?.cancel()
+        autoScroll = viewLifecycleOwner.lifecycleScope.launch {
+            while (isActive) {
+                delay(AUTO_SCROLL_MS)
+                val count = bannerAdapter.itemCount
+                if (count > 1 && isViewResumed()) {
+                    binding.vpBanner.setCurrentItem((binding.vpBanner.currentItem + 1) % count, true)
+                }
+            }
+        }
+    }
+
+    private fun isViewResumed() = viewLifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+
+    private fun playHeader() = with(binding) {
+        listOf<View>(tileLogo, tvBrand, btnPremium, btnProfile, pillCommission).forEachIndexed { i, v ->
+            v.enterUp(delay = i * 50L, duration = 460, distanceDp = 8f)
+        }
+    }
+
+    override fun onDestroyView() {
+        autoScroll?.cancel()
+        super.onDestroyView()
+    }
+
+    companion object {
+        private const val AUTO_SCROLL_MS = 4500L
+        private const val DEMO_LOADING_MS = 2500L
+    }
+}

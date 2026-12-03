@@ -1,0 +1,21 @@
+{
+  "banners": [
+    { "id": "guide", "title": "How to Prepare for PPSC?", "body": "Follow this guide to start your preparation journey.", "cta": "View Guide", "image": "img_banner_ppsc" },
+    { "id": "mock", "title": "Weekly Mock Test", "body": "Timed full-length test, just like the real exam.", "cta": "Start Test", "image": "img_banner_ppsc" },
+    { "id": "papers", "title": "Past Papers 2015 to 2024", "body": "Real exam questions, solved and explained.", "cta": "Open Papers", "image": "img_banner_ppsc" },
+    { "id": "educators", "title": "Learn from Top Educators", "body": "Video lectures made for your exam.", "cta": "Watch Now", "image": "img_banner_ppsc" }
+  ],
+  "subjects": [
+    { "id": 1, "name": "English", "code": "EN", "teacher": "Ms. Ayesha Malik", "image": "img_teacher_en" },
+    { "id": 2, "name": "General Knowledge", "code": "GK", "teacher": "Sir Hamza Raza", "image": "img_teacher_gk" },
+    { "id": 3, "name": "Pakistan Studies", "code": "PS", "teacher": "Sir Usman Tariq", "image": "img_teacher_ps" },
+    { "id": 4, "name": "Current Affairs", "code": "CA", "teacher": "Ms. Ayesha Malik", "image": "img_teacher_en" },
+    { "id": 5, "name": "Islamiat", "code": "IS", "teacher": "Sir Hamza Raza", "image": "img_teacher_gk" }
+  ],
+  "prepare": [
+    { "id": "past_papers", "title": "Past Papers", "subtitle": "Solve real exam questions", "icon": "ic_feat_papers", "style": "default" },
+    { "id": "mock_tests", "title": "Mock Tests", "subtitle": "Timed full-length tests", "icon": "ic_prep_mock", "style": "default" },
+    { "id": "lectures", "title": "Lectures", "subtitle": "Learn chapter by chapter", "icon": "ic_prep_lectures", "style": "default" },
+    { "id": "mistakes", "title": "Mistakes", "subtitle": "MCQs you got wrong", "icon": "ic_prep_mistakes", "style": "danger" }
+  ]
+}
