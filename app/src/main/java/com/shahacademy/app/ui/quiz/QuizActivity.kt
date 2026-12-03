@@ -27,7 +27,6 @@ import com.shahacademy.app.databinding.ActivityQuizBinding
 import com.shahacademy.app.databinding.ItemOptionBinding
 import com.shahacademy.app.ui.extensions.EaseOut
 import com.shahacademy.app.ui.extensions.dp
-import com.shahacademy.app.ui.extensions.fadeOut
 import com.shahacademy.app.ui.extensions.setDebouncedClickListener
 import com.shahacademy.app.utils.Resource
 import kotlinx.coroutines.launch
@@ -44,7 +43,6 @@ class QuizActivity : BaseActivity<ActivityQuizBinding>(ActivityQuizBinding::infl
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         viewModel.load(intent.getIntExtra(EXTRA_TEST_ID, 0))
-        binding.questionBlock.alpha = 0f
         binding.btnBack.setDebouncedClickListener { finish() }
         binding.btnFlag.setOnClickListener { toggleFlag() }
         binding.btnPrimary.setDebouncedClickListener(300) { if (viewModel.checked) next() else check() }
@@ -55,10 +53,7 @@ class QuizActivity : BaseActivity<ActivityQuizBinding>(ActivityQuizBinding::infl
                 viewModel.test.collect { res ->
                     when (res) {
                         is Resource.Success -> begin(res.data)
-                        is Resource.Error -> {
-                            binding.loader.fadeOut()
-                            toast(getString(R.string.something_wrong))
-                        }
+                        is Resource.Error -> toast(getString(R.string.something_wrong))
                         is Resource.Loading -> Unit
                     }
                 }
@@ -70,12 +65,10 @@ class QuizActivity : BaseActivity<ActivityQuizBinding>(ActivityQuizBinding::infl
         if (started) return
         started = true
         if (QuizSession.test?.id != test.id || !intent.getBooleanExtra(EXTRA_RESUME, false)) QuizSession.start(test)
-        binding.loader.fadeOut()
         binding.tvTitle.text = test.title
         binding.tvCommission.text = test.commissionCode
         if (viewModel.index == 0) viewModel.index = intent.getIntExtra(EXTRA_START_INDEX, 0)
         showQuestion(animate = false)
-        binding.questionBlock.alpha = 1f
     }
 
     private val current: McqQuestion? get() = QuizSession.questions.getOrNull(viewModel.index)

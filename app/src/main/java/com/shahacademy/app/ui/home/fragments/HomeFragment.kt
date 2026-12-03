@@ -2,7 +2,6 @@ package com.shahacademy.app.ui.home.fragments
 
 import android.os.Bundle
 import android.view.View
-import android.view.animation.AnimationUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -18,9 +17,6 @@ import com.shahacademy.app.base.BaseFragment
 import com.shahacademy.app.data.model.response.home.HomeResponse
 import com.shahacademy.app.data.viewmodel.HomeViewModel
 import com.shahacademy.app.databinding.FragmentHomeBinding
-import com.shahacademy.app.ui.extensions.enterUp
-import com.shahacademy.app.ui.extensions.hideProgress
-import com.shahacademy.app.ui.extensions.showProgress
 import com.shahacademy.app.ui.extensions.setDebouncedClickListener
 import com.shahacademy.app.ui.home.fragments.adapters.BannerAdapter
 import com.shahacademy.app.ui.home.fragments.adapters.PrepareAdapter
@@ -61,19 +57,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         setupBanner()
         binding.rvSubjects.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         binding.rvSubjects.adapter = subjectAdapter
-        binding.rvSubjects.layoutAnimation = AnimationUtils.loadLayoutAnimation(requireContext(), R.anim.layout_slide_in)
         binding.rvPrepare.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.rvPrepare.adapter = prepareAdapter
         prepareAdapter.setOnItemClickListener { item, _ ->
             if (item.type == TYPE_PAST_PAPERS) start<PastPapersActivity>()
         }
-        binding.rvPrepare.layoutAnimation = AnimationUtils.loadLayoutAnimation(requireContext(), R.anim.layout_rise)
 
-        playHeader()
-        if (savedInstanceState == null) {
-            showProgress()
-            view.postDelayed({ hideProgress() }, DEMO_LOADING_MS)
-        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -116,12 +105,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         binding.dots.setCount(banners.size)
         subjectAdapter.setItems(data.subjects.orEmpty().sortedBy { it.position })
         prepareAdapter.setItems(data.prepare.orEmpty().sortedBy { it.position })
-        binding.rvSubjects.scheduleLayoutAnimation()
-        binding.rvPrepare.scheduleLayoutAnimation()
-        binding.vpBanner.enterUp(duration = 560, distanceDp = 16f)
-        binding.dots.enterUp(delay = 80, duration = 480, distanceDp = 8f)
-        binding.rowSubjects.enterUp(delay = 120, duration = 480, distanceDp = 10f)
-        binding.tvPrepare.enterUp(delay = 220, duration = 480, distanceDp = 10f)
         restartAutoScroll()
     }
 
@@ -140,12 +123,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
     private fun isViewResumed() = viewLifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 
-    private fun playHeader() = with(binding) {
-        listOf<View>(tileLogo, tvBrand, btnPremium, btnProfile, pillCommission).forEachIndexed { i, v ->
-            v.enterUp(delay = i * 50L, duration = 460, distanceDp = 8f)
-        }
-    }
-
     override fun onDestroyView() {
         autoScroll?.cancel()
         super.onDestroyView()
@@ -153,7 +130,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
     companion object {
         private const val AUTO_SCROLL_MS = 4500L
-        private const val DEMO_LOADING_MS = 2500L
         private const val TYPE_PAST_PAPERS = "PAST_PAPERS"
     }
 }

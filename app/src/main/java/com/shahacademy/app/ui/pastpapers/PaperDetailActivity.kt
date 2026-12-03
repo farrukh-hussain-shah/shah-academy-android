@@ -21,7 +21,6 @@ import com.shahacademy.app.data.viewmodel.PaperDetailViewModel
 import com.shahacademy.app.databinding.ActivityPaperDetailBinding
 import com.shahacademy.app.ui.extensions.EaseOut
 import com.shahacademy.app.ui.extensions.dp
-import com.shahacademy.app.ui.extensions.enterUp
 import com.shahacademy.app.ui.extensions.setDebouncedClickListener
 import com.shahacademy.app.utils.Resource
 import kotlinx.coroutines.launch
@@ -53,7 +52,6 @@ class PaperDetailActivity : BaseActivity<ActivityPaperDetailBinding>(ActivityPap
                 putExtra(com.shahacademy.app.ui.quiz.QuizActivity.EXTRA_TEST_ID, session?.mockTestId ?: 0)
             }
         }
-        binding.content.alpha = 0f
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -84,16 +82,6 @@ class PaperDetailActivity : BaseActivity<ActivityPaperDetailBinding>(ActivityPap
             pill.text = subject.name
             binding.subjects.addView(pill)
         }
-
-        binding.content.alpha = 1f
-        binding.tvLabel.enterUp(duration = 420, distanceDp = 10f)
-        binding.tvTitle.enterUp(delay = 50, duration = 460, distanceDp = 12f)
-        binding.tvSubtitle.enterUp(delay = 100, duration = 460, distanceDp = 12f)
-        binding.segment.enterUp(delay = 150, duration = 460, distanceDp = 12f)
-        binding.btnPlay.alpha = 0f
-        binding.btnPlay.scaleX = 0.7f
-        binding.btnPlay.scaleY = 0.7f
-        binding.btnPlay.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(420).setInterpolator(EaseOut).start()
 
         shownSession = -1
         showSession(viewModel.sessionIndex.value)

@@ -197,14 +197,14 @@ class ScreenshotTest {
     @Test
     fun homeLoader() {
         ActivityScenario.launch(MainActivity::class.java).use { s ->
-            idle(3000)
-            val demo = org.robolectric.shadows.ShadowDialog.getShownDialogs()
-                .firstOrNull { it is com.shahacademy.app.ui.generalSheets.ProgressDialog }
-            assertTrue(demo != null && !demo.isShowing)
+            idle(1000)
+            assertTrue(org.robolectric.shadows.ShadowDialog.getShownDialogs().none { it is com.shahacademy.app.ui.generalSheets.ProgressDialog })
 
             s.act { it.showProgress() }
             idle(400)
-            assertTrue(demo!!.isShowing)
+            val demo = org.robolectric.shadows.ShadowDialog.getShownDialogs()
+                .first { it is com.shahacademy.app.ui.generalSheets.ProgressDialog }
+            assertTrue(demo.isShowing)
             com.github.takahirom.roborazzi.captureScreenRoboImage("build/outputs/roborazzi/15_home_loader.png")
             s.act { it.hideProgress() }
             idle(400)

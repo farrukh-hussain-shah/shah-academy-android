@@ -23,31 +23,26 @@ class FakeApiService(
 ) : ApiService {
 
     override suspend fun getOnboardingData(): Response<OnboardingDataResponse> {
-        delay(450)
         val json = context.assets.open("fake_api/onboarding.json").bufferedReader().use { it.readText() }
         return Response.success(gson.fromJson(json, OnboardingDataResponse::class.java))
     }
 
     override suspend fun getHome(): Response<HomeResponse> {
-        delay(350)
         val json = context.assets.open("fake_api/home.json").bufferedReader().use { it.readText() }
         return Response.success(gson.fromJson(json, HomeResponse::class.java))
     }
 
     override suspend fun getPastPapers(postId: Int): Response<PastPapersResponse> {
-        delay(400)
         val json = context.assets.open("fake_api/past_papers.json").bufferedReader().use { it.readText() }
         return Response.success(gson.fromJson(json, PastPapersResponse::class.java))
     }
 
     override suspend fun getPaperDetail(paperId: Int): Response<PaperDetailResponse> {
-        delay(350)
         val json = context.assets.open("fake_api/paper_detail.json").bufferedReader().use { it.readText() }
         return Response.success(gson.fromJson(json, PaperDetailResponse::class.java))
     }
 
     override suspend fun getMcqTest(testId: Int): Response<McqTestResponse> {
-        delay(350)
         val json = context.assets.open("fake_api/mcq_test.json").bufferedReader().use { it.readText() }
         return Response.success(gson.fromJson(json, McqTestResponse::class.java))
     }

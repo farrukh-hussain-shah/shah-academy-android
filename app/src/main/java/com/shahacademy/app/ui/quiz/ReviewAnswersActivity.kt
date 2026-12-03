@@ -3,7 +3,6 @@ package com.shahacademy.app.ui.quiz
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.view.animation.AnimationUtils
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
@@ -28,7 +27,6 @@ class ReviewAnswersActivity : BaseActivity<ActivityReviewAnswersBinding>(Activit
         binding.btnBack.setDebouncedClickListener { finish() }
         binding.rvReview.layoutManager = LinearLayoutManager(this)
         binding.rvReview.adapter = adapter
-        binding.rvReview.layoutAnimation = AnimationUtils.loadLayoutAnimation(this, R.anim.layout_rise)
 
         val questions = QuizSession.questions
         val semiBold = ResourcesCompat.getFont(this, R.font.font_semi_bold)
@@ -52,7 +50,7 @@ class ReviewAnswersActivity : BaseActivity<ActivityReviewAnswersBinding>(Activit
             }
             binding.chips.addView(chip)
         }
-        adapter.submitList(questions) { binding.rvReview.scheduleLayoutAnimation() }
+        adapter.submitList(questions)
     }
 
     private class ReviewAdapter : ListAdapter<McqQuestion, ReviewAdapter.Holder>(Diff) {

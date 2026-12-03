@@ -2,7 +2,6 @@ package com.shahacademy.app.ui.pastpapers
 
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.animation.AnimationUtils
 import androidx.activity.viewModels
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.widget.doAfterTextChanged
@@ -20,7 +19,6 @@ import com.shahacademy.app.data.viewmodel.PastPapersViewModel
 import com.shahacademy.app.databinding.ActivityPastPapersBinding
 import com.shahacademy.app.databinding.ItemPastPapersHeaderBinding
 import com.shahacademy.app.ui.extensions.drawableByName
-import com.shahacademy.app.ui.extensions.fadeOut
 import com.shahacademy.app.ui.extensions.hideKeyboard
 import com.shahacademy.app.ui.extensions.setDebouncedClickListener
 import com.shahacademy.app.utils.Resource
@@ -36,7 +34,6 @@ class PastPapersActivity : BaseActivity<ActivityPastPapersBinding>(ActivityPastP
         start<PaperDetailActivity> { putExtra(PaperDetailActivity.EXTRA_PAPER_ID, row.paper.id) }
     }
     private val headerAdapter = PastPapersHeaderAdapter { bindHeader(it) }
-    private var firstRender = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,10 +51,7 @@ class PastPapersActivity : BaseActivity<ActivityPastPapersBinding>(ActivityPastP
                     viewModel.papers.collect { res ->
                         when (res) {
                             is Resource.Success -> onLoaded(res.data)
-                            is Resource.Error -> {
-                                binding.loader.fadeOut()
-                                toast(getString(R.string.something_wrong))
-                            }
+                            is Resource.Error -> toast(getString(R.string.something_wrong))
                             is Resource.Loading -> Unit
                         }
                     }
@@ -73,8 +67,6 @@ class PastPapersActivity : BaseActivity<ActivityPastPapersBinding>(ActivityPastP
     private fun onLoaded(response: PastPapersResponse) {
         if (data != null) return
         data = response
-        binding.loader.fadeOut()
-        binding.rvPapers.layoutAnimation = AnimationUtils.loadLayoutAnimation(this, R.anim.layout_rise)
         binding.rvPapers.adapter = ConcatAdapter(headerAdapter, rowsAdapter)
         render(viewModel.selectedYear.value, viewModel.query.value)
     }
@@ -129,11 +121,6 @@ class PastPapersActivity : BaseActivity<ActivityPastPapersBinding>(ActivityPastP
                     papers.forEach { rows += PaperRow.Paper(it, y.year, response.postTitle) }
                 }
             }
-        rowsAdapter.submitList(rows) {
-            if (firstRender) {
-                firstRender = false
-                binding.rvPapers.scheduleLayoutAnimation()
-            }
-        }
+        rowsAdapter.submitList(rows)
     }
 }
