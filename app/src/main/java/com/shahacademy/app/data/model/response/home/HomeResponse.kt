@@ -28,6 +28,7 @@ data class Subject(
 
 data class PrepareItem(
     val id: String,
+    val type: String? = null,
     val position: Int = 0,
     val title: String,
     val subtitle: String,

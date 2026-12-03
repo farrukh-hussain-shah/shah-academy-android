@@ -13,9 +13,9 @@
     { "id": 5, "code": "ISL101", "position": 5, "name": "Islamiat", "teacher": "Sir Hamza Raza", "image": "img_teacher_gk" }
   ],
   "prepare": [
-    { "id": "past_papers", "position": 1, "title": "Past Papers", "subtitle": "Solve real exam questions", "icon": "ic_feat_papers", "style": "default" },
-    { "id": "mock_tests", "position": 2, "title": "Mock Tests", "subtitle": "Timed full-length tests", "icon": "ic_prep_mock", "style": "default" },
-    { "id": "lectures", "position": 3, "title": "Lectures", "subtitle": "Learn chapter by chapter", "icon": "ic_prep_lectures", "style": "default" },
-    { "id": "mistakes", "position": 4, "title": "Mistakes", "subtitle": "MCQs you got wrong", "icon": "ic_prep_mistakes", "style": "danger" }
+    { "id": "past_papers", "type": "PAST_PAPERS", "position": 1, "title": "Past Papers", "subtitle": "Solve real exam questions", "icon": "ic_feat_papers", "style": "default" },
+    { "id": "mock_tests", "type": "MOCK_TESTS", "position": 2, "title": "Mock Tests", "subtitle": "Timed full-length tests", "icon": "ic_prep_mock", "style": "default" },
+    { "id": "lectures", "type": "LECTURES", "position": 3, "title": "Lectures", "subtitle": "Learn chapter by chapter", "icon": "ic_prep_lectures", "style": "default" },
+    { "id": "mistakes", "type": "MISTAKES", "position": 4, "title": "Mistakes", "subtitle": "MCQs you got wrong", "icon": "ic_prep_mistakes", "style": "danger" }
   ]
 }
