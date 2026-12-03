@@ -8,12 +8,10 @@
     android:background="@color/white"
     tools:context=".ui.SplashActivity">
 
-    <View
+    <com.shahacademy.app.ui.views.CircleRevealView
         android:id="@+id/viewReveal"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="@color/brandBg"
-        android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

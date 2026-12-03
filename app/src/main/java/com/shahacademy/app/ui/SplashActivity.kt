@@ -5,12 +5,9 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.os.Bundle
-import android.view.ViewAnimationUtils
 import android.view.animation.OvershootInterpolator
 import androidx.core.content.ContextCompat
-import androidx.core.view.isVisible
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
-import androidx.lifecycle.lifecycleScope
 import com.shahacademy.app.R
 import com.shahacademy.app.base.BaseActivity
 import com.shahacademy.app.databinding.ActivitySplashBinding
@@ -19,10 +16,6 @@ import com.shahacademy.app.ui.extensions.enterUp
 import com.shahacademy.app.ui.home.MainActivity
 import com.shahacademy.app.ui.onboarding.OnboardingActivity
 import com.shahacademy.app.ui.setup.SetupActivity
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlin.math.hypot
-import kotlin.math.max
 
 @SuppressLint("CustomSplashScreen")
 class SplashActivity : BaseActivity<ActivitySplashBinding>(ActivitySplashBinding::inflate) {
@@ -35,12 +28,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>(ActivitySplashBinding
         super.onCreate(savedInstanceState)
         isBackPress = false
         playIntro()
-        lifecycleScope.launch {
-            delay(REVEAL_AT_MS)
-            reveal()
-            delay(TOTAL_MS - REVEAL_AT_MS)
-            route()
-        }
+        binding.root.postDelayed({ reveal() }, REVEAL_AT_MS)
+        binding.root.postDelayed({ if (!isFinishing) route() }, TOTAL_MS)
     }
 
     private fun playIntro() = with(binding) {
@@ -54,15 +43,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>(ActivitySplashBinding
 
     private fun reveal() = with(binding) {
         if (!root.isLaidOut) return@with
-        val cx = (cardLogo.left + cardLogo.width / 2f).toInt()
-        val cy = (cardLogo.top + cardLogo.height / 2f).toInt()
-        val radius = hypot(max(cx, root.width - cx).toFloat(), max(cy, root.height - cy).toFloat())
-        viewReveal.isVisible = true
-        ViewAnimationUtils.createCircularReveal(viewReveal, cx, cy, cardLogo.width * 0.45f, radius).apply {
-            duration = 760
-            interpolator = FastOutSlowInInterpolator()
-            start()
-        }
+        val cx = cardLogo.left + cardLogo.width / 2f
+        val cy = cardLogo.top + cardLogo.height / 2f
+        viewReveal.reveal(cx, cy, cardLogo.width * 0.45f, 760)
 
         val green = ContextCompat.getColor(this@SplashActivity, R.color.primary)
         val white = ContextCompat.getColor(this@SplashActivity, R.color.white)

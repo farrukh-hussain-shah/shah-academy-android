@@ -64,13 +64,15 @@ class ScreenshotTest {
 
     private fun idle(ms: Long) = ShadowLooper.idleMainLooper(ms, TimeUnit.MILLISECONDS)
 
-    private fun waitReal(ms: Long) {
-        val end = System.currentTimeMillis() + ms
-        while (System.currentTimeMillis() < end) {
+    private fun <A : Activity> ActivityScenario<A>.waitFor(id: Int) {
+        val end = System.currentTimeMillis() + 15000
+        var visible = false
+        while (!visible && System.currentTimeMillis() < end) {
             Thread.sleep(40)
             idle(40)
+            onActivity { visible = it.findViewById<View>(id)?.let { v -> v.isShown && v.alpha > 0.99f } == true }
         }
-        idle(600)
+        idle(1000)
     }
 
     private fun <A : Activity> ActivityScenario<A>.act(block: (A) -> Unit) = onActivity { block(it) }
@@ -89,9 +91,8 @@ class ScreenshotTest {
     @Test
     fun splash() {
         ActivityScenario.launch(SplashActivity::class.java).use { s ->
-            idle(1000)
             s.act { shot(it, "01_splash_white") }
-            idle(1400)
+            idle(1100)
             s.act { shot(it, "02_splash_green") }
         }
     }
@@ -115,12 +116,12 @@ class ScreenshotTest {
             idle(1500)
             s.act { shot(it, "06_auth_create_account") }
             s.act { it.view<android.view.View>(R.id.btnGoogleSignup).performClick() }
-            waitReal(2500)
+            s.waitFor(R.id.secVerifyPhone)
             s.act { it.findViewById<android.view.View>(R.id.phoneVerify).findViewById<EditText>(R.id.etPhone).setText("3001234567") }
             idle(800)
             s.act { shot(it, "07_auth_verify_phone") }
             s.act { it.view<android.view.View>(R.id.btnVerifySend).performClick() }
-            waitReal(2500)
+            s.waitFor(R.id.secVerifyOtp)
             s.act { it.findViewById<android.view.View>(R.id.otpVerify).findViewById<EditText>(R.id.etCode).setText("482") }
             idle(800)
             s.act { shot(it, "08_auth_verify_code") }
@@ -137,7 +138,7 @@ class ScreenshotTest {
             idle(500)
             s.act { shot(it, "09_auth_login") }
             s.act { it.view<android.view.View>(R.id.btnLoginSend).performClick() }
-            waitReal(2500)
+            s.waitFor(R.id.secLoginOtp)
             s.act { it.findViewById<android.view.View>(R.id.otpLogin).findViewById<EditText>(R.id.etCode).setText("482163") }
             idle(800)
             s.act { shot(it, "10_auth_welcome_back") }
@@ -147,7 +148,13 @@ class ScreenshotTest {
     @Test
     fun setupFlow() {
         ActivityScenario.launch(SetupActivity::class.java).use { s ->
-            waitReal(2500)
+            val end = System.currentTimeMillis() + 15000
+            var loaded = false
+            while (!loaded && System.currentTimeMillis() < end) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { loaded = it.view<RecyclerView>(R.id.rvCommissions).childCount > 0 }
+            }
             idle(1500)
             s.act { it.view<RecyclerView>(R.id.rvCommissions).clickAt(0) }
             idle(800)

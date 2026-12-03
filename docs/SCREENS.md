@@ -8,8 +8,8 @@ with a 44 dp status bar. The GitHub Action re-runs this on every push and fails 
 
 | # | Screen | Match |
 |---|---|---|
-| 01 | Splash (white) | 97.6% |
-| 02 | Splash (green) | 99.0% |
+| 01 | Splash (white) | 99.2% |
+| 02 | Splash (green) | 99.2% |
 | 03 | Onboarding 1, Top educators | 87.1% |
 | 04 | Onboarding 2, Every MCQ explained | 88.6% |
 | 05 | Onboarding 3, Everything in one app | 89.5% |
