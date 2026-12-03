@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.animation.AnimationUtils
 import androidx.activity.viewModels
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -90,13 +91,19 @@ class PastPapersActivity : BaseActivity<ActivityPastPapersBinding>(ActivityPastP
         )
 
         val inflater = LayoutInflater.from(this)
+        val semiBold = ResourcesCompat.getFont(this, R.font.font_semi_bold)
+        val medium = ResourcesCompat.getFont(this, R.font.font_medium)
         val chips = listOf<Int?>(null) + years.map { it.year }
         chips.forEach { year ->
             val chip = inflater.inflate(R.layout.view_year_chip, b.chips, false) as Chip
             chip.id = year ?: R.id.chip_all
             chip.text = year?.toString() ?: getString(R.string.all)
             chip.isChecked = year == viewModel.selectedYear.value
-            chip.setOnCheckedChangeListener { _, checked -> if (checked) viewModel.selectedYear.value = year }
+            chip.typeface = if (chip.isChecked) semiBold else medium
+            chip.setOnCheckedChangeListener { _, checked ->
+                chip.typeface = if (checked) semiBold else medium
+                if (checked) viewModel.selectedYear.value = year
+            }
             b.chips.addView(chip)
         }
         b.etSearch.setText(viewModel.query.value)
