@@ -8,6 +8,7 @@ import com.shahacademy.app.base.BaseActivity
 import com.shahacademy.app.databinding.ActivityQuizResultBinding
 import com.shahacademy.app.ui.extensions.EaseOut
 import com.shahacademy.app.ui.extensions.enterUp
+import com.shahacademy.app.ui.extensions.haptic
 import com.shahacademy.app.ui.extensions.setDebouncedClickListener
 import com.shahacademy.app.ui.home.MainActivity
 
@@ -36,8 +37,8 @@ class QuizResultActivity : BaseActivity<ActivityQuizResultBinding>(ActivityQuizR
         val seconds = (QuizSession.elapsedMs / 1000).toInt()
         binding.tvTime.text = "%d:%02d".format(seconds / 60, seconds % 60)
 
-        binding.btnReview.setDebouncedClickListener { start<ReviewAnswersActivity>() }
-        binding.btnHome.setDebouncedClickListener { fadeTo<MainActivity>(clearTask = true) }
+        binding.btnReview.setDebouncedClickListener { it.haptic(); start<ReviewAnswersActivity>() }
+        binding.btnHome.setDebouncedClickListener { it.haptic(); fadeTo<MainActivity>(clearTask = true) }
 
         binding.tvScore.text = "0"
         ValueAnimator.ofInt(0, correct).apply {

@@ -27,6 +27,8 @@ import com.shahacademy.app.databinding.ActivityQuizBinding
 import com.shahacademy.app.databinding.ItemOptionBinding
 import com.shahacademy.app.ui.extensions.EaseOut
 import com.shahacademy.app.ui.extensions.dp
+import com.shahacademy.app.ui.extensions.Haptic
+import com.shahacademy.app.ui.extensions.haptic
 import com.shahacademy.app.ui.extensions.setDebouncedClickListener
 import com.shahacademy.app.utils.Resource
 import kotlinx.coroutines.launch
@@ -43,10 +45,15 @@ class QuizActivity : BaseActivity<ActivityQuizBinding>(ActivityQuizBinding::infl
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         viewModel.load(intent.getIntExtra(EXTRA_TEST_ID, 0))
-        binding.btnBack.setDebouncedClickListener { finish() }
-        binding.btnFlag.setOnClickListener { toggleFlag() }
-        binding.btnPrimary.setDebouncedClickListener(300) { if (viewModel.checked) next() else check() }
-        binding.btnSkip.setDebouncedClickListener(300) { skip() }
+        binding.btnBack.setDebouncedClickListener { it.haptic(); finish() }
+        binding.btnFlag.setOnClickListener { it.haptic(); toggleFlag() }
+        binding.btnPrimary.setDebouncedClickListener(300) {
+            if (viewModel.checked) {
+                it.haptic()
+                next()
+            } else check()
+        }
+        binding.btnSkip.setDebouncedClickListener(300) { it.haptic(); skip() }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -152,6 +159,7 @@ class QuizActivity : BaseActivity<ActivityQuizBinding>(ActivityQuizBinding::infl
     private fun select(key: String) {
         if (viewModel.checked || viewModel.selectedKey == key) return
         viewModel.selectedKey = key
+        binding.root.haptic(Haptic.TICK)
         rows.forEach { (k, row) -> styleRow(row, if (k == key) RowState.SELECTED else RowState.IDLE) }
         rows.firstOrNull { it.first == key }?.second?.tvLetter?.let { letter ->
             letter.scaleX = 0.8f
@@ -167,6 +175,7 @@ class QuizActivity : BaseActivity<ActivityQuizBinding>(ActivityQuizBinding::infl
         viewModel.checked = true
         QuizSession.answers[q.id] = selected
         QuizSession.skipped.remove(q.id)
+        binding.btnPrimary.haptic(if (selected == q.correctKey) Haptic.SUCCESS else Haptic.ERROR)
 
         rows.forEach { (key, row) ->
             when {

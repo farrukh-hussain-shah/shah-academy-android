@@ -8,7 +8,9 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.res.ColorStateList
+import android.os.Build
 import android.os.SystemClock
+import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.animation.OvershootInterpolator
 import android.view.animation.PathInterpolator
@@ -186,4 +188,16 @@ fun Fragment.showProgress() {
 
 fun Fragment.hideProgress() {
     activity?.hideProgress()
+}
+
+enum class Haptic { TICK, CLICK, SUCCESS, ERROR }
+
+fun View.haptic(type: Haptic = Haptic.CLICK) {
+    val constant = when (type) {
+        Haptic.TICK -> HapticFeedbackConstants.KEYBOARD_TAP
+        Haptic.CLICK -> HapticFeedbackConstants.VIRTUAL_KEY
+        Haptic.SUCCESS -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY
+        Haptic.ERROR -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS
+    }
+    performHapticFeedback(constant)
 }

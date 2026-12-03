@@ -16,6 +16,8 @@ import com.shahacademy.app.base.BaseActivity
 import com.shahacademy.app.data.model.response.quiz.McqQuestion
 import com.shahacademy.app.databinding.ActivityReviewAnswersBinding
 import com.shahacademy.app.databinding.ItemReviewBinding
+import com.shahacademy.app.ui.extensions.Haptic
+import com.shahacademy.app.ui.extensions.haptic
 import com.shahacademy.app.ui.extensions.setDebouncedClickListener
 
 class ReviewAnswersActivity : BaseActivity<ActivityReviewAnswersBinding>(ActivityReviewAnswersBinding::inflate) {
@@ -24,7 +26,7 @@ class ReviewAnswersActivity : BaseActivity<ActivityReviewAnswersBinding>(Activit
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding.btnBack.setDebouncedClickListener { finish() }
+        binding.btnBack.setDebouncedClickListener { it.haptic(); finish() }
         binding.rvReview.layoutManager = LinearLayoutManager(this)
         binding.rvReview.adapter = adapter
 
@@ -46,7 +48,10 @@ class ReviewAnswersActivity : BaseActivity<ActivityReviewAnswersBinding>(Activit
             chip.typeface = if (i == 0) semiBold else medium
             chip.setOnCheckedChangeListener { _, checked ->
                 chip.typeface = if (checked) semiBold else medium
-                if (checked) adapter.submitList(questions.filter(predicate))
+                if (checked) {
+                    chip.haptic(Haptic.TICK)
+                    adapter.submitList(questions.filter(predicate))
+                }
             }
             binding.chips.addView(chip)
         }
