@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="@dimen/_45sdp"
     android:background="@drawable/bg_button_outline"
+    android:clipChildren="false"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center"
@@ -11,6 +12,7 @@
     android:stateListAnimator="@animator/press_scale">
 
     <FrameLayout
+        android:clipChildren="false"
         android:layout_width="@dimen/_18sdp"
         android:layout_height="@dimen/_18sdp">
 
@@ -28,6 +30,7 @@
             android:indeterminate="true"
             android:alpha="0"
             app:indicatorColor="@color/primary"
+            app:indicatorInset="0dp"
             app:indicatorSize="@dimen/_16sdp"
             app:trackThickness="2dp"
             xmlns:app="http://schemas.android.com/apk/res-auto" />

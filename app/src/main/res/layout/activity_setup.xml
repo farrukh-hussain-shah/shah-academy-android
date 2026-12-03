@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/font_semi_bold"
                 android:textColor="@color/primary"
-                android:textSize="@dimen/_12ssp" />
+                android:textSize="@dimen/_11ssp" />
 
             <ImageView
                 android:layout_width="@dimen/_13sdp"
