@@ -24,9 +24,9 @@ with a 44 dp status bar. The GitHub Action re-runs this on every push and fails 
 | 14 | Home | 89.1% |
 | 16 | Past Papers | 90.8% |
 | 17 | Paper detail | 91.0% |
-| 18 | Quiz question | 92.8% |
+| 18 | Quiz question | 92.7% |
 | 19 | Quiz answer selected | 88.8% |
-| 20 | Quiz answer checked | 88.0% |
+| 20 | Quiz answer checked | 87.9% |
 | 21 | Quiz result | 93.0% |
 | 22 | Review answers | 91.0% |
 
