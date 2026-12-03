@@ -1,0 +1,28 @@
+{
+  "id": 2401,
+  "year": 2024,
+  "commissionCode": "PPSC",
+  "postTitle": "Sub Inspector",
+  "title": "2024 Paper",
+  "subtitle": "Fully solved, question by question.",
+  "sessions": [
+    {
+      "id": "morning", "position": 1, "name": "Morning", "icon": "ic_sun",
+      "videoUrl": "https://example.com/videos/ppsc-si-2024-morning.m3u8", "durationSeconds": 3500,
+      "about": "Watch the complete Morning session solved with clear explanations, then reinforce it with the PDF and a timed mock test.",
+      "pdfUrl": "https://example.com/pdf/ppsc-si-2024-morning.pdf", "mockTestId": 9001
+    },
+    {
+      "id": "evening", "position": 2, "name": "Evening", "icon": "ic_moon",
+      "videoUrl": "https://example.com/videos/ppsc-si-2024-evening.m3u8", "durationSeconds": 3260,
+      "about": "Watch the complete Evening session solved with clear explanations, then reinforce it with the PDF and a timed mock test.",
+      "pdfUrl": "https://example.com/pdf/ppsc-si-2024-evening.pdf", "mockTestId": 9002
+    }
+  ],
+  "subjects": [
+    { "code": "ENG101", "position": 1, "name": "English" },
+    { "code": "GKN101", "position": 2, "name": "General Knowledge" },
+    { "code": "PST101", "position": 3, "name": "Pakistan Studies" },
+    { "code": "CAF101", "position": 4, "name": "Current Affairs" }
+  ]
+}

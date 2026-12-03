@@ -32,7 +32,9 @@ class PastPapersActivity : BaseActivity<ActivityPastPapersBinding>(ActivityPastP
     private val viewModel: PastPapersViewModel by viewModels()
     private var data: PastPapersResponse? = null
     private var header: ItemPastPapersHeaderBinding? = null
-    private val rowsAdapter = PaperRowsAdapter { }
+    private val rowsAdapter = PaperRowsAdapter { row ->
+        start<PaperDetailActivity> { putExtra(PaperDetailActivity.EXTRA_PAPER_ID, row.paper.id) }
+    }
     private val headerAdapter = PastPapersHeaderAdapter { bindHeader(it) }
     private var firstRender = true
 

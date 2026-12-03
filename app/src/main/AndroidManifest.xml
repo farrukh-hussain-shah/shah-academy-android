@@ -49,6 +49,10 @@
             android:name=".ui.pastpapers.PastPapersActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.pastpapers.PaperDetailActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

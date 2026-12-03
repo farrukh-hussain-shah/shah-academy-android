@@ -100,6 +100,11 @@ class DeviceScreensTest {
         waitUntil { (it.findViewById<RecyclerView>(R.id.rvPapers)?.childCount ?: 0) > 3 }
         Thread.sleep(1500)
         shot("16_past_papers")
+
+        clickItem(R.id.rvPapers, 2)
+        waitUntil { (it.findViewById<android.view.ViewGroup>(R.id.subjects)?.childCount ?: 0) > 0 }
+        Thread.sleep(1500)
+        shot("17_paper_detail")
     }
 
     @Test

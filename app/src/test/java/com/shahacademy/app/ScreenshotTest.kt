@@ -18,6 +18,7 @@ import com.shahacademy.app.ui.home.MainActivity
 import com.shahacademy.app.ui.onboarding.OnboardingActivity
 import com.shahacademy.app.ui.setup.SetupActivity
 import com.shahacademy.app.ui.pastpapers.PastPapersActivity
+import com.shahacademy.app.ui.pastpapers.PaperDetailActivity
 import com.shahacademy.app.utils.AppPrefs
 import com.shahacademy.app.ui.extensions.hideProgress
 import com.shahacademy.app.ui.extensions.showProgress
@@ -245,6 +246,26 @@ class ScreenshotTest {
                 s.act { filtered = it.view<RecyclerView>(R.id.rvPapers).adapter!!.itemCount == 1 + 1 + 4 }
             }
             assertTrue(filtered)
+        }
+    }
+
+    @Test
+    fun paperDetail() {
+        val intent = android.content.Intent(androidx.test.core.app.ApplicationProvider.getApplicationContext(), PaperDetailActivity::class.java)
+            .putExtra(PaperDetailActivity.EXTRA_PAPER_ID, 2401)
+        ActivityScenario.launch<PaperDetailActivity>(intent).use { s ->
+            val end = System.currentTimeMillis() + 15000
+            var loaded = false
+            while (!loaded && System.currentTimeMillis() < end) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { loaded = it.view<android.view.ViewGroup>(R.id.subjects).childCount > 0 }
+            }
+            idle(1200)
+            s.act { shot(it, "17_paper_detail") }
+            s.act { it.view<android.view.View>(R.id.tabEvening).performClick() }
+            idle(800)
+            s.act { assertTrue(it.view<android.widget.TextView>(R.id.tvAbout).text.contains("Evening")) }
         }
     }
 }
