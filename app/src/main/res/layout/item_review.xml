@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingBottom="@dimen/_10sdp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_review_card"
+        android:orientation="vertical"
+        android:padding="@dimen/_14sdp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tvNumber"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/font_semi_bold"
+                android:textColor="@color/textMuted"
+                android:textSize="@dimen/_12ssp" />
+
+            <ImageView
+                android:id="@+id/ivFlag"
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:layout_marginEnd="@dimen/_14sdp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_flag_filled" />
+
+            <ImageView
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron_right" />
+        </LinearLayout>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvQuestion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:fontFamily="@font/font_semi_bold"
+            android:lineSpacingMultiplier="1.15"
+            android:textColor="@color/textHeading"
+            android:textSize="@dimen/_14ssp" />
+
+        <LinearLayout
+            android:id="@+id/rowYour"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_36sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:background="@drawable/bg_answer_right"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_13sdp">
+
+            <ImageView
+                android:id="@+id/ivYour"
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_check_correct" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tvYourLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:text="@string/your_answer"
+                android:textColor="#1E7A55"
+                android:textSize="@dimen/_13ssp" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tvYour"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="@font/font_semi_bold"
+                android:gravity="end"
+                android:maxLines="1"
+                android:textColor="#0F6B4F"
+                android:textSize="@dimen/_13ssp" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/rowCorrect"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_36sdp"
+            android:layout_marginTop="@dimen/_7sdp"
+            android:background="@drawable/bg_answer_right"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_13sdp">
+
+            <ImageView
+                android:id="@+id/ivCorrect"
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_check_correct" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tvCorrectLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:text="@string/correct_answer"
+                android:textColor="#1E7A55"
+                android:textSize="@dimen/_13ssp" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tvCorrect"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="@font/font_semi_bold"
+                android:gravity="end"
+                android:maxLines="1"
+                android:textColor="#0F6B4F"
+                android:textSize="@dimen/_13ssp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

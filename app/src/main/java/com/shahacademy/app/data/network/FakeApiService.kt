@@ -11,6 +11,7 @@ import com.shahacademy.app.data.model.response.onboarding.OnboardingDataResponse
 import com.shahacademy.app.data.model.response.home.HomeResponse
 import com.shahacademy.app.data.model.response.pastpapers.PastPapersResponse
 import com.shahacademy.app.data.model.response.pastpapers.PaperDetailResponse
+import com.shahacademy.app.data.model.response.quiz.McqTestResponse
 import kotlinx.coroutines.delay
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
@@ -43,6 +44,12 @@ class FakeApiService(
         delay(350)
         val json = context.assets.open("fake_api/paper_detail.json").bufferedReader().use { it.readText() }
         return Response.success(gson.fromJson(json, PaperDetailResponse::class.java))
+    }
+
+    override suspend fun getMcqTest(testId: Int): Response<McqTestResponse> {
+        delay(350)
+        val json = context.assets.open("fake_api/mcq_test.json").bufferedReader().use { it.readText() }
+        return Response.success(gson.fromJson(json, McqTestResponse::class.java))
     }
 
     override suspend fun googleSignIn(body: GoogleSignInRequest): Response<AuthResponse> {

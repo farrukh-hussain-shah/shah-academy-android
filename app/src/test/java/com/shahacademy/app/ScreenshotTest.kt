@@ -19,6 +19,11 @@ import com.shahacademy.app.ui.onboarding.OnboardingActivity
 import com.shahacademy.app.ui.setup.SetupActivity
 import com.shahacademy.app.ui.pastpapers.PastPapersActivity
 import com.shahacademy.app.ui.pastpapers.PaperDetailActivity
+import com.shahacademy.app.ui.quiz.QuizActivity
+import com.shahacademy.app.ui.quiz.QuizResultActivity
+import com.shahacademy.app.ui.quiz.QuizSession
+import com.shahacademy.app.ui.quiz.ReviewAnswersActivity
+import com.shahacademy.app.data.model.response.quiz.McqTestResponse
 import com.shahacademy.app.utils.AppPrefs
 import com.shahacademy.app.ui.extensions.hideProgress
 import com.shahacademy.app.ui.extensions.showProgress
@@ -266,6 +271,73 @@ class ScreenshotTest {
             s.act { it.view<android.view.View>(R.id.tabEvening).performClick() }
             idle(800)
             s.act { assertTrue(it.view<android.widget.TextView>(R.id.tvAbout).text.contains("Evening")) }
+        }
+    }
+
+    @Test
+    fun quizFlow() {
+        val intent = android.content.Intent(androidx.test.core.app.ApplicationProvider.getApplicationContext(), QuizActivity::class.java)
+            .putExtra(QuizActivity.EXTRA_TEST_ID, 9001)
+            .putExtra(QuizActivity.EXTRA_START_INDEX, 6)
+        ActivityScenario.launch<QuizActivity>(intent).use { s ->
+            val end = System.currentTimeMillis() + 15000
+            var loaded = false
+            while (!loaded && System.currentTimeMillis() < end) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { loaded = it.view<android.view.ViewGroup>(R.id.options).childCount == 4 }
+            }
+            idle(1200)
+            s.act { shot(it, "18_quiz_question") }
+            s.act { it.view<android.view.ViewGroup>(R.id.options).getChildAt(1).performClick() }
+            idle(800)
+            s.act { shot(it, "19_quiz_selected") }
+            s.act { it.view<android.view.View>(R.id.btnPrimary).performClick() }
+            idle(1500)
+            s.act { shot(it, "20_quiz_checked") }
+            s.act { assertTrue(QuizSession.answers.values.contains("B") && QuizSession.incorrectCount == 1) }
+        }
+    }
+
+    private fun seedSession() {
+        val json = File("src/main/assets/fake_api/mcq_test.json").readText()
+        val test = com.google.gson.Gson().fromJson(json, McqTestResponse::class.java)
+        QuizSession.start(test)
+        val wrong = setOf(2, 7, 13)
+        test.questions.orEmpty().forEach { q ->
+            when {
+                q.id == 3 -> Unit
+                q.id in wrong -> QuizSession.answers[q.id] = q.options.orEmpty().first { it.key != q.correctKey }.key
+                else -> QuizSession.answers[q.id] = q.correctKey
+            }
+        }
+        QuizSession.flagged += setOf(1, 9)
+        QuizSession.elapsedMs = 872_000L
+    }
+
+    @Test
+    fun quizResult() {
+        seedSession()
+        ActivityScenario.launch(QuizResultActivity::class.java).use { s ->
+            idle(1800)
+            s.act { shot(it, "21_quiz_result") }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h923dp-port-xxhdpi")
+    fun reviewAnswers() {
+        seedSession()
+        ActivityScenario.launch(ReviewAnswersActivity::class.java).use { s ->
+            val end = System.currentTimeMillis() + 10000
+            var loaded = false
+            while (!loaded && System.currentTimeMillis() < end) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { loaded = it.view<RecyclerView>(R.id.rvReview).childCount > 1 }
+            }
+            idle(1200)
+            s.act { shot(it, "22_review_answers") }
         }
     }
 }

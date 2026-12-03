@@ -9,6 +9,7 @@ import com.shahacademy.app.data.model.response.onboarding.OnboardingDataResponse
 import com.shahacademy.app.data.model.response.home.HomeResponse
 import com.shahacademy.app.data.model.response.pastpapers.PastPapersResponse
 import com.shahacademy.app.data.model.response.pastpapers.PaperDetailResponse
+import com.shahacademy.app.data.model.response.quiz.McqTestResponse
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -29,6 +30,9 @@ interface ApiService {
 
     @GET("past-papers/{paperId}")
     suspend fun getPaperDetail(@Path("paperId") paperId: Int): Response<PaperDetailResponse>
+
+    @GET("mcq-tests/{testId}")
+    suspend fun getMcqTest(@Path("testId") testId: Int): Response<McqTestResponse>
 
     @POST("auth/google")
     suspend fun googleSignIn(@Body body: GoogleSignInRequest): Response<AuthResponse>

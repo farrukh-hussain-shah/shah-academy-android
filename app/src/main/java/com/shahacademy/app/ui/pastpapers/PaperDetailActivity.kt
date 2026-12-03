@@ -47,7 +47,12 @@ class PaperDetailActivity : BaseActivity<ActivityPaperDetailBinding>(ActivityPap
         binding.tabMorning.setOnClickListener { viewModel.sessionIndex.value = 0 }
         binding.tabEvening.setOnClickListener { viewModel.sessionIndex.value = 1 }
         binding.btnPdf.setDebouncedClickListener { toast(getString(R.string.coming_soon)) }
-        binding.btnMock.setDebouncedClickListener { toast(getString(R.string.coming_soon)) }
+        binding.btnMock.setDebouncedClickListener {
+            val session = detail?.sessions.orEmpty().sortedBy { it.position }.getOrNull(shownSession)
+            start<com.shahacademy.app.ui.quiz.QuizActivity> {
+                putExtra(com.shahacademy.app.ui.quiz.QuizActivity.EXTRA_TEST_ID, session?.mockTestId ?: 0)
+            }
+        }
         binding.content.alpha = 0f
 
         lifecycleScope.launch {

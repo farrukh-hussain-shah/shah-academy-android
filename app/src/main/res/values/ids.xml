@@ -3,4 +3,8 @@
     <item name="tag_button_text" type="id" />
     <item name="tag_button_colors" type="id" />
     <item name="chip_all" type="id" />
+    <item name="filter_all" type="id" />
+    <item name="filter_incorrect" type="id" />
+    <item name="filter_skipped" type="id" />
+    <item name="filter_flagged" type="id" />
 </resources>

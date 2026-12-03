@@ -53,6 +53,18 @@
         <activity
             android:name=".ui.pastpapers.PaperDetailActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ui.quiz.QuizActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.quiz.QuizResultActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.quiz.ReviewAnswersActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

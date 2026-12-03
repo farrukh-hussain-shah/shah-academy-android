@@ -23,6 +23,8 @@ class Repository(private val api: ApiService = NetworkModule.api) {
 
     fun getPaperDetail(paperId: Int) = call { api.getPaperDetail(paperId) }
 
+    fun getMcqTest(testId: Int) = call { api.getMcqTest(testId) }
+
     fun googleSignIn(idToken: String) = call { api.googleSignIn(GoogleSignInRequest(idToken)) }
 
     fun sendOtp(phone: String) = call { api.sendOtp(SendOtpRequest(phone)) }
