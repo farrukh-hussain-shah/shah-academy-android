@@ -54,6 +54,13 @@ jobs:
 
   emulator-ui:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        screen:
+          - { name: design, skin: 1125x2436, density: 480 }
+          - { name: small, skin: 1080x1920, density: 420 }
+    name: emulator-ui (${{ matrix.screen.name }})
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
@@ -80,11 +87,10 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -skin ${{ matrix.screen.skin }} -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: false
           script: |
-            adb shell wm size 1125x2436
-            adb shell wm density 480
+            adb shell wm density ${{ matrix.screen.density }}
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             adb shell am instrument -w -e class com.shahacademy.app.DeviceScreensTest com.shahacademy.app.test/androidx.test.runner.AndroidJUnitRunner | tee instrument.txt
@@ -94,7 +100,7 @@ jobs:
             grep -q "OK (" instrument.txt
 
       - name: Compare emulator screens with design
-        if: always()
+        if: always() && matrix.screen.name == 'design'
         run: ./gradlew designMatch -PdesignShotDir=build/outputs/device-screens -PdesignOutDir=build/outputs/design-match-device "-PdesignTitle=Android emulator" --stacktrace
 
       - name: Publish emulator report
@@ -113,7 +119,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: emulator-screens
+          name: emulator-screens-${{ matrix.screen.name }}
           path: |
             app/build/outputs/device-screens
             app/build/outputs/design-match-device

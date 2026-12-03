@@ -4,6 +4,7 @@ import android.animation.Animator
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.doOnLayout
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewbinding.ViewBinding
 import com.shahacademy.app.databinding.HeroEducatorBinding
@@ -38,10 +39,26 @@ class HeroAdapter : RecyclerView.Adapter<HeroAdapter.HeroHolder>() {
 
     override fun onBindViewHolder(holder: HeroHolder, position: Int) {
         holders[position] = holder
+        when (val b = holder.binding) {
+            is HeroEducatorBinding -> fit(holder.itemView, b.group, pivotBottom = true)
+            is HeroMcqBinding -> fit(holder.itemView, b.card, pivotBottom = false)
+            is HeroFeaturesBinding -> fit(holder.itemView, b.grid, pivotBottom = false)
+        }
         (holder.binding as? HeroMcqBinding)?.let { if (1 !in played) it.ivCorrect.alpha = 0f }
         if (pendingPlay == position) {
             pendingPlay = null
             holder.itemView.post { play(position) }
+        }
+    }
+
+    private fun fit(container: View, content: View, pivotBottom: Boolean) {
+        container.doOnLayout {
+            val needed = content.height * if (pivotBottom) 1f else 1.08f
+            val scale = if (needed > container.height && needed > 0f) container.height / needed else 1f
+            content.pivotX = content.width / 2f
+            content.pivotY = if (pivotBottom) content.height.toFloat() else content.height / 2f
+            content.scaleX = scale
+            content.scaleY = scale
         }
     }
 

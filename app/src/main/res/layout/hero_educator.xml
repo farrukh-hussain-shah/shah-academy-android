@@ -5,6 +5,13 @@
     android:layout_height="match_parent"
     android:clipChildren="false">
 
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/group"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_300sdp"
+        android:clipChildren="false"
+        app:layout_constraintBottom_toBottomOf="parent">
+
     <View
         android:id="@+id/circle"
         android:layout_width="@dimen/_236sdp"
@@ -116,4 +123,5 @@
             android:textColor="@color/textHeading"
             android:textSize="@dimen/_11ssp" />
     </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
