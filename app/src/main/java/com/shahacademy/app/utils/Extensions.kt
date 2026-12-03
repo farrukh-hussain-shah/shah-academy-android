@@ -5,6 +5,7 @@ package com.shahacademy.app.ui.extensions
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Context
 import android.content.res.ColorStateList
 import android.os.SystemClock
@@ -20,10 +21,12 @@ import androidx.core.graphics.ColorUtils
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
+import androidx.fragment.app.Fragment
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.google.android.material.button.MaterialButton
 import com.shahacademy.app.R
+import com.shahacademy.app.ui.generalSheets.ProgressDialog
 import com.google.android.material.progressindicator.CircularProgressIndicatorSpec
 import com.google.android.material.progressindicator.IndeterminateDrawable
 import com.google.android.material.snackbar.Snackbar
@@ -171,4 +174,16 @@ private fun MaterialButton.fadeTextColor(base: Int, from: Int, to: Int, end: () 
         doOnEnd { end() }
         start()
     }
+}
+
+fun Activity.showProgress() = ProgressDialog.show(this)
+
+fun Activity.hideProgress() = ProgressDialog.hide(this)
+
+fun Fragment.showProgress() {
+    activity?.showProgress()
+}
+
+fun Fragment.hideProgress() {
+    activity?.hideProgress()
 }

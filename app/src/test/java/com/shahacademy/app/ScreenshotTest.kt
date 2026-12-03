@@ -18,6 +18,8 @@ import com.shahacademy.app.ui.home.MainActivity
 import com.shahacademy.app.ui.onboarding.OnboardingActivity
 import com.shahacademy.app.ui.setup.SetupActivity
 import com.shahacademy.app.utils.AppPrefs
+import com.shahacademy.app.ui.extensions.hideProgress
+import com.shahacademy.app.ui.extensions.showProgress
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -31,6 +33,15 @@ import java.util.concurrent.TimeUnit
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w375dp-h812dp-port-xxhdpi")
 class ScreenshotTest {
+
+    @org.junit.Before
+    fun onlineNetwork() {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        val cm = context.getSystemService(android.net.ConnectivityManager::class.java)
+        val caps = org.robolectric.shadows.ShadowNetworkCapabilities.newInstance()
+        org.robolectric.Shadows.shadowOf(caps).addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        org.robolectric.Shadows.shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, caps)
+    }
 
     private fun settle(view: android.view.View) {
         view.clearAnimation()
@@ -173,6 +184,24 @@ class ScreenshotTest {
             idle(500)
             assertTrue(AppPrefs.isSetupCompleted)
             assertTrue(AppPrefs.postTitle == "Sub Inspector")
+        }
+    }
+
+    @Test
+    fun homeLoader() {
+        ActivityScenario.launch(MainActivity::class.java).use { s ->
+            idle(3000)
+            val demo = org.robolectric.shadows.ShadowDialog.getShownDialogs()
+                .firstOrNull { it is com.shahacademy.app.ui.generalSheets.ProgressDialog }
+            assertTrue(demo != null && !demo.isShowing)
+
+            s.act { it.showProgress() }
+            idle(400)
+            assertTrue(demo!!.isShowing)
+            com.github.takahirom.roborazzi.captureScreenRoboImage("build/outputs/roborazzi/15_home_loader.png")
+            s.act { it.hideProgress() }
+            idle(400)
+            assertTrue(!demo.isShowing)
         }
     }
 
