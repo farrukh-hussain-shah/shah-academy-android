@@ -65,7 +65,7 @@ class PaperRowsAdapter(
             is PaperRow.Paper -> (holder as PaperHolder).binding.apply {
                 tvTitle.text = ctx.getString(R.string.paper_title, row.paper.position)
                 tvSubtitle.text = "${row.postTitle}  •  ${dateLabel(row.paper.examDate, row.year)}"
-                card.setOnClickListener { onPaperClick(row) }
+                root.setOnClickListener { onPaperClick(row) }
             }
         }
     }

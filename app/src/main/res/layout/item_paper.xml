@@ -6,6 +6,7 @@
 
     <LinearLayout
         android:id="@+id/card"
+        android:duplicateParentState="true"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_63sdp"
         android:background="@drawable/bg_paper_card"
