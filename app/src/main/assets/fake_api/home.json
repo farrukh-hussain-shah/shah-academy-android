@@ -13,8 +13,54 @@
     { "id": 5, "code": "ISL101", "position": 5, "name": "Islamiat", "teacher": "Sir Hamza Raza", "image": "img_teacher_gk" }
   ],
   "prepare": [
-    { "id": "past_papers", "type": "PAST_PAPERS", "position": 1, "title": "Past Papers", "subtitle": "Solve real exam questions", "icon": "ic_feat_papers", "style": "default" },
-    { "id": "mock_tests", "type": "MOCK_TESTS", "position": 2, "title": "Mock Tests", "subtitle": "Timed full-length tests", "icon": "ic_prep_mock", "style": "default" },
+    {
+      "id": "past_papers", "type": "PAST_PAPERS", "position": 1,
+      "title": "Past Papers", "subtitle": "Solve real exam questions", "icon": "ic_feat_papers", "style": "default",
+      "pastPapers": {
+        "total": 11,
+        "years": [
+          { "year": 2026, "position": 1, "count": 2, "papers": [
+            { "id": 2601, "position": 1, "title": "Sub Inspector Paper 1", "session": "Morning", "examDate": "2026-03-14", "questions": 100, "solved": true },
+            { "id": 2602, "position": 2, "title": "Sub Inspector Paper 2", "session": "Evening", "examDate": "2026-03-14", "questions": 100, "solved": true }
+          ] },
+          { "year": 2025, "position": 2, "count": 3, "papers": [
+            { "id": 2501, "position": 1, "title": "Sub Inspector Paper 1", "session": "Morning", "examDate": "2025-06-21", "questions": 100, "solved": true },
+            { "id": 2502, "position": 2, "title": "Sub Inspector Paper 2", "session": "Evening", "examDate": "2025-06-21", "questions": 100, "solved": true },
+            { "id": 2503, "position": 3, "title": "Sub Inspector Paper 3", "session": "Morning", "examDate": "2025-11-08", "questions": 100, "solved": false }
+          ] },
+          { "year": 2024, "position": 3, "count": 2, "papers": [
+            { "id": 2401, "position": 1, "title": "Sub Inspector Paper 1", "session": "Morning", "examDate": "2024-06-15", "questions": 100, "solved": true },
+            { "id": 2402, "position": 2, "title": "Sub Inspector Paper 2", "session": "Evening", "examDate": "2024-07-20", "questions": 100, "solved": true }
+          ] },
+          { "year": 2023, "position": 4, "count": 2, "papers": [
+            { "id": 2301, "position": 1, "title": "Sub Inspector Paper 1", "session": "Morning", "examDate": "2023-05-13", "questions": 100, "solved": true },
+            { "id": 2302, "position": 2, "title": "Sub Inspector Paper 2", "session": "Evening", "examDate": "2023-09-02", "questions": 100, "solved": true }
+          ] },
+          { "year": 2022, "position": 5, "count": 1, "papers": [
+            { "id": 2201, "position": 1, "title": "Sub Inspector Paper 1", "session": "Morning", "examDate": "2022-08-27", "questions": 100, "solved": true }
+          ] },
+          { "year": 2021, "position": 6, "count": 1, "papers": [
+            { "id": 2101, "position": 1, "title": "Sub Inspector Paper 1", "session": "Morning", "examDate": "2021-10-16", "questions": 100, "solved": true }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "mock_tests", "type": "MOCK_TESTS", "position": 2,
+      "title": "Mock Tests", "subtitle": "Timed full-length tests", "icon": "ic_prep_mock", "style": "default",
+      "mockTests": {
+        "total": 12,
+        "attempted": 3,
+        "remaining": 9,
+        "tests": [
+          { "id": 501, "position": 1, "title": "Full Mock Test 1", "questions": 100, "durationMinutes": 120, "passingPercent": 40, "attempted": true, "bestScore": 72 },
+          { "id": 502, "position": 2, "title": "Full Mock Test 2", "questions": 100, "durationMinutes": 120, "passingPercent": 40, "attempted": true, "bestScore": 64 },
+          { "id": 503, "position": 3, "title": "Full Mock Test 3", "questions": 100, "durationMinutes": 120, "passingPercent": 40, "attempted": true, "bestScore": 81 },
+          { "id": 504, "position": 4, "title": "Full Mock Test 4", "questions": 100, "durationMinutes": 120, "passingPercent": 40, "attempted": false, "bestScore": null },
+          { "id": 505, "position": 5, "title": "English Sectional Test", "questions": 50, "durationMinutes": 45, "passingPercent": 40, "attempted": false, "bestScore": null }
+        ]
+      }
+    },
     { "id": "lectures", "type": "LECTURES", "position": 3, "title": "Lectures", "subtitle": "Learn chapter by chapter", "icon": "ic_prep_lectures", "style": "default" },
     { "id": "mistakes", "type": "MISTAKES", "position": 4, "title": "Mistakes", "subtitle": "MCQs you got wrong", "icon": "ic_prep_mistakes", "style": "danger" }
   ]
