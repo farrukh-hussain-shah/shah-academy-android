@@ -91,6 +91,9 @@ jobs:
           disable-animations: false
           script: |
             adb shell wm density ${{ matrix.screen.density }}
+            adb shell settings put global hide_error_dialogs 1
+            sleep 45
+            adb shell input keyevent KEYCODE_HOME
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             adb shell am instrument -w -e class com.shahacademy.app.DeviceScreensTest com.shahacademy.app.test/androidx.test.runner.AndroidJUnitRunner | tee instrument.txt

@@ -36,9 +36,10 @@ class DeviceScreensTest {
     @Test
     fun fullSignupFlow() {
         launch(SplashActivity::class.java)
-        Thread.sleep(500)
+        waitUntil(5000) { it.findViewById<View>(R.id.cardLogo)?.alpha == 1f && it.findViewById<View>(R.id.tvTitle)?.alpha == 1f }
         shot("01_splash_white")
-        Thread.sleep(1500)
+        waitUntil(5000) { it.findViewById<android.widget.TextView>(R.id.tvTitle)?.currentTextColor == android.graphics.Color.WHITE }
+        Thread.sleep(250)
         shot("02_splash_green")
 
         waitFor(R.id.vpHero)
