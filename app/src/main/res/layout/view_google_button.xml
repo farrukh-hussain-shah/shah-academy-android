@@ -26,7 +26,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:indeterminate="true"
-            android:visibility="invisible"
+            android:alpha="0"
             app:indicatorColor="@color/primary"
             app:indicatorSize="@dimen/_16sdp"
             app:trackThickness="2dp"

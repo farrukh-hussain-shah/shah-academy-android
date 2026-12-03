@@ -6,6 +6,7 @@ import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.ColorStateList
 import android.os.SystemClock
 import android.view.View
 import android.view.animation.OvershootInterpolator
@@ -14,12 +15,15 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.ImageView
 import androidx.annotation.DrawableRes
+import androidx.core.animation.doOnEnd
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.google.android.material.button.MaterialButton
+import com.shahacademy.app.R
 import com.google.android.material.progressindicator.CircularProgressIndicatorSpec
 import com.google.android.material.progressindicator.IndeterminateDrawable
 import com.google.android.material.snackbar.Snackbar
@@ -108,17 +112,63 @@ fun Context.drawableByName(name: String?): Int =
     if (name.isNullOrBlank()) 0 else resources.getIdentifier(name, "drawable", packageName)
 
 fun MaterialButton.setLoading(loading: Boolean) {
-    isClickable = !loading
+    val savedText = getTag(R.id.tag_button_text) as? CharSequence
+    if (loading == (savedText != null)) return
     if (loading) {
+        val colors = textColors
+        setTag(R.id.tag_button_text, text)
+        setTag(R.id.tag_button_colors, colors)
+        isClickable = false
+        val base = currentTextColor
         val spec = CircularProgressIndicatorSpec(
             context, null, 0,
             com.google.android.material.R.style.Widget_Material3_CircularProgressIndicator_ExtraSmall
         )
-        spec.indicatorColors = intArrayOf(currentTextColor)
-        icon = IndeterminateDrawable.createCircularDrawable(context, spec)
-        iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START
-        iconTint = null
+        spec.indicatorColors = intArrayOf(base)
+        val spinner = IndeterminateDrawable.createCircularDrawable(context, spec)
+        fadeTextColor(base, 255, 0) {
+            text = ""
+            iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START
+            iconPadding = 0
+            iconTint = null
+            spinner.alpha = 0
+            icon = spinner
+            ValueAnimator.ofInt(0, 255).apply {
+                duration = 200
+                interpolator = EaseOut
+                addUpdateListener { spinner.alpha = it.animatedValue as Int }
+                start()
+            }
+        }
     } else {
-        icon = null
+        val colors = getTag(R.id.tag_button_colors) as? ColorStateList
+        setTag(R.id.tag_button_text, null)
+        setTag(R.id.tag_button_colors, null)
+        val spinner = icon
+        ValueAnimator.ofInt(spinner?.alpha ?: 255, 0).apply {
+            duration = 140
+            addUpdateListener { spinner?.alpha = it.animatedValue as Int }
+            doOnEnd {
+                icon = null
+                text = savedText
+                if (colors != null) setTextColor(colors)
+                val base = currentTextColor
+                fadeTextColor(base, 0, 255) {
+                    if (colors != null) setTextColor(colors)
+                    isClickable = true
+                }
+            }
+            start()
+        }
+    }
+}
+
+private fun MaterialButton.fadeTextColor(base: Int, from: Int, to: Int, end: () -> Unit) {
+    ValueAnimator.ofInt(from, to).apply {
+        duration = 140
+        interpolator = EaseOut
+        addUpdateListener { setTextColor(ColorUtils.setAlphaComponent(base, it.animatedValue as Int)) }
+        doOnEnd { end() }
+        start()
     }
 }

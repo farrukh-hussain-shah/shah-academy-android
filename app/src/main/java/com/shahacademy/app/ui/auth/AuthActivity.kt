@@ -9,6 +9,9 @@ import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsAnimationCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
@@ -53,6 +56,7 @@ class AuthActivity : BaseActivity<ActivityAuthBinding>(ActivityAuthBinding::infl
     private var sheetPadding = 0
     private var timerJob: Job? = null
     private var keyboardVisible = false
+    private var imeAnimating = false
 
     private lateinit var phoneVerify: PhoneInput
     private lateinit var phoneLogin: PhoneInput
@@ -67,6 +71,27 @@ class AuthActivity : BaseActivity<ActivityAuthBinding>(ActivityAuthBinding::infl
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sheetPadding = binding.sheet.paddingBottom
+        ViewCompat.setWindowInsetsAnimationCallback(binding.root, object : WindowInsetsAnimationCompat.Callback(DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
+            override fun onPrepare(animation: WindowInsetsAnimationCompat) {
+                if (animation.typeMask and WindowInsetsCompat.Type.ime() != 0) imeAnimating = true
+            }
+
+            override fun onProgress(insets: WindowInsetsCompat, running: MutableList<WindowInsetsAnimationCompat>): WindowInsetsCompat {
+                val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+                val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+                binding.sheet.updatePadding(bottom = sheetPadding + maxOf(bars.bottom, ime.bottom))
+                return insets
+            }
+
+            override fun onEnd(animation: WindowInsetsAnimationCompat) {
+                if (animation.typeMask and WindowInsetsCompat.Type.ime() != 0) imeAnimating = false
+                ViewCompat.getRootWindowInsets(binding.root)?.let { insets ->
+                    val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+                    val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+                    binding.sheet.updatePadding(bottom = sheetPadding + maxOf(bars.bottom, ime.bottom))
+                }
+            }
+        })
         onBackPressedDispatcher.addCallback(this) {
             if (history.isNotEmpty()) show(history.removeLast(), push = false) else finish()
         }
@@ -78,7 +103,7 @@ class AuthActivity : BaseActivity<ActivityAuthBinding>(ActivityAuthBinding::infl
     }
 
     override fun onSystemInsets(bars: Insets, ime: Insets) {
-        binding.sheet.updatePadding(bottom = sheetPadding + maxOf(bars.bottom, ime.bottom))
+        if (!imeAnimating) binding.sheet.updatePadding(bottom = sheetPadding + maxOf(bars.bottom, ime.bottom))
         val visible = ime.bottom > bars.bottom
         if (visible != keyboardVisible) {
             keyboardVisible = visible
@@ -175,8 +200,18 @@ class AuthActivity : BaseActivity<ActivityAuthBinding>(ActivityAuthBinding::infl
 
     private fun setGoogleLoading(button: ViewGoogleButtonBinding, loading: Boolean) {
         button.root.isClickable = !loading
-        button.ivGoogle.animate().alpha(if (loading) 0f else 1f).setDuration(150).start()
-        button.progressGoogle.isVisible = loading
+        val hide = if (loading) button.ivGoogle else button.progressGoogle
+        val show = if (loading) button.progressGoogle else button.ivGoogle
+        hide.animate().cancel()
+        show.animate().cancel()
+        hide.animate().alpha(0f).scaleX(0.6f).scaleY(0.6f).setDuration(160).setInterpolator(EaseOut).start()
+        show.isVisible = true
+        if (show.alpha == 1f) {
+            show.alpha = 0f
+            show.scaleX = 0.6f
+            show.scaleY = 0.6f
+        }
+        show.animate().alpha(1f).scaleX(1f).scaleY(1f).setStartDelay(80).setDuration(220).setInterpolator(EaseOut).start()
     }
 
     private fun sendCode(input: PhoneInput, button: MaterialButton, next: Section) {

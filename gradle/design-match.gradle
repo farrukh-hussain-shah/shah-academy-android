@@ -37,8 +37,8 @@ tasks.register("designMatch") {
     description = "Compares UI test screenshots with design/reference PNGs."
     mustRunAfter("testDebugUnitTest")
     def refDir = rootProject.file("design/reference")
-    def shotDir = file("build/outputs/roborazzi")
-    def outDir = file("build/outputs/design-match")
+    def shotDir = file(project.findProperty("designShotDir") ?: "build/outputs/roborazzi")
+    def outDir = file(project.findProperty("designOutDir") ?: "build/outputs/design-match")
     def minMatch = (project.findProperty("designMinMatch") ?: "0").toString().toDouble()
 
     doLast {
@@ -85,7 +85,7 @@ tasks.register("designMatch") {
             if (score < minMatch) failures << "$name ($pct%)"
         }
         def report = new StringBuilder()
-        report << "## Design match\n\n"
+        report << "## Design match (" << (project.findProperty("designTitle") ?: "Robolectric") << ")\n\n"
         report << "Each image is Design | App | Diff (red = pixels that differ). Status bar row is ignored.\n\n"
         report << "| Screen | Match | Status |\n|---|---|---|\n"
         rows.each { report << it << "\n" }

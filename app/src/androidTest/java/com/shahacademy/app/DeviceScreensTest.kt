@@ -1,0 +1,179 @@
+package com.shahacademy.app
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.view.View
+import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
+import androidx.recyclerview.widget.RecyclerView
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
+import com.shahacademy.app.ui.SplashActivity
+import com.shahacademy.app.ui.auth.AuthActivity
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+import java.io.FileOutputStream
+
+@RunWith(AndroidJUnit4::class)
+class DeviceScreensTest {
+
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+    private val context: Context = instrumentation.targetContext
+    private val outDir by lazy { File(context.getExternalFilesDir(null), "screens").apply { mkdirs() } }
+
+    @Before
+    fun clearState() {
+        context.getSharedPreferences("app_prefs", Context.MODE_PRIVATE).edit().clear().commit()
+    }
+
+    @Test
+    fun fullSignupFlow() {
+        launch(SplashActivity::class.java)
+        Thread.sleep(500)
+        shot("01_splash_white")
+        Thread.sleep(1500)
+        shot("02_splash_green")
+
+        waitFor(R.id.vpHero)
+        Thread.sleep(2200)
+        shot("03_onboarding_1")
+        click(R.id.btnNext)
+        Thread.sleep(1500)
+        shot("04_onboarding_2")
+        click(R.id.btnNext)
+        Thread.sleep(1500)
+        shot("05_onboarding_3")
+        click(R.id.btnNext)
+
+        waitFor(R.id.secSignup)
+        Thread.sleep(1500)
+        shot("06_auth_create_account")
+        click(R.id.btnGoogleSignup)
+
+        waitFor(R.id.secVerifyPhone)
+        type(R.id.phoneVerify, R.id.etPhone, "3001234567")
+        settleKeyboard()
+        shot("07_auth_verify_phone")
+        click(R.id.btnVerifySend)
+
+        waitFor(R.id.secVerifyOtp)
+        type(R.id.otpVerify, R.id.etCode, "482")
+        settleKeyboard()
+        shot("08_auth_verify_code")
+        type(R.id.otpVerify, R.id.etCode, "482163")
+        click(R.id.btnVerify)
+
+        waitUntil { (it.findViewById<RecyclerView>(R.id.rvCommissions)?.childCount ?: 0) > 0 }
+        Thread.sleep(1500)
+        clickItem(R.id.rvCommissions, 0)
+        Thread.sleep(800)
+        shot("11_setup_commission")
+        click(R.id.btnContinue)
+
+        waitUntil { (it.findViewById<RecyclerView>(R.id.rvPosts)?.childCount ?: 0) > 1 }
+        Thread.sleep(1200)
+        clickItem(R.id.rvPosts, 1)
+        Thread.sleep(800)
+        shot("12_setup_posts")
+        click(R.id.btnContinue)
+
+        waitUntil { (it.findViewById<RecyclerView>(R.id.rvSources)?.childCount ?: 0) > 0 }
+        Thread.sleep(1200)
+        clickItem(R.id.rvSources, 0)
+        Thread.sleep(800)
+        shot("13_setup_hear_about")
+        click(R.id.btnContinue)
+
+        waitFor(R.id.bottomNavigation)
+        Thread.sleep(1200)
+        shot("14_home")
+    }
+
+    @Test
+    fun loginFlow() {
+        launch(AuthActivity::class.java)
+        waitFor(R.id.secSignup)
+        Thread.sleep(1200)
+        click(R.id.tvGoLogin)
+        waitFor(R.id.secLogin)
+        type(R.id.phoneLogin, R.id.etPhone, "3001234567")
+        settleKeyboard()
+        shot("09_auth_login")
+        click(R.id.btnLoginSend)
+        waitFor(R.id.secLoginOtp)
+        type(R.id.otpLogin, R.id.etCode, "482163")
+        settleKeyboard()
+        shot("10_auth_welcome_back")
+    }
+
+    private fun launch(target: Class<out Activity>) {
+        context.startActivity(Intent(context, target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        waitUntil { target.isInstance(it) }
+    }
+
+    private fun resumed(): Activity? =
+        ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED).firstOrNull()
+
+    private fun current(): Activity? {
+        var activity: Activity? = null
+        instrumentation.runOnMainSync { activity = resumed() }
+        return activity
+    }
+
+    private fun waitUntil(timeoutMs: Long = 20000, check: (Activity) -> Boolean) {
+        val end = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < end) {
+            var ok = false
+            instrumentation.runOnMainSync { resumed()?.let { ok = runCatching { check(it) }.getOrDefault(false) } }
+            if (ok) return
+            Thread.sleep(100)
+        }
+        throw AssertionError("Timed out waiting on ${current()?.javaClass?.simpleName}")
+    }
+
+    private fun waitFor(id: Int) {
+        waitUntil { it.findViewById<View>(id)?.let { v -> v.isShown && v.alpha > 0.99f } == true }
+        Thread.sleep(700)
+    }
+
+    private fun onMain(block: (Activity) -> Unit) {
+        val activity = current() ?: throw AssertionError("No resumed activity")
+        instrumentation.runOnMainSync { block(activity) }
+        instrumentation.waitForIdleSync()
+    }
+
+    private fun click(id: Int) {
+        onMain { assertTrue(it.findViewById<View>(id).performClick()) }
+    }
+
+    private fun clickItem(listId: Int, position: Int) {
+        onMain { it.findViewById<RecyclerView>(listId).findViewHolderForAdapterPosition(position)!!.itemView.performClick() }
+    }
+
+    private fun type(containerId: Int, fieldId: Int, text: String) {
+        onMain { it.findViewById<View>(containerId).findViewById<EditText>(fieldId).setText(text) }
+        Thread.sleep(400)
+    }
+
+    private fun settleKeyboard() {
+        onMain {
+            val view = it.currentFocus ?: it.window.decorView
+            it.getSystemService(InputMethodManager::class.java)?.hideSoftInputFromWindow(view.windowToken, 0)
+            view.clearFocus()
+        }
+        Thread.sleep(900)
+    }
+
+    private fun shot(name: String) {
+        instrumentation.waitForIdleSync()
+        val bitmap = instrumentation.uiAutomation.takeScreenshot() ?: throw AssertionError("Screenshot failed: $name")
+        FileOutputStream(File(outDir, "$name.png")).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+}

@@ -1,7 +1,7 @@
 package com.shahacademy.app.ui.auth
 
 import android.view.animation.AnimationUtils
-import android.view.animation.OvershootInterpolator
+import com.shahacademy.app.ui.extensions.EaseOut
 import androidx.core.widget.doAfterTextChanged
 import com.shahacademy.app.R
 import com.shahacademy.app.databinding.ViewOtpBinding
@@ -49,9 +49,10 @@ class OtpInput(
         }
         if (animate && value.length > last.length) {
             val box = boxes[value.length - 1]
-            box.scaleX = 0.82f
-            box.scaleY = 0.82f
-            box.animate().scaleX(1f).scaleY(1f).setDuration(260).setInterpolator(OvershootInterpolator(3f)).start()
+            box.animate().cancel()
+            box.scaleX = 0.96f
+            box.scaleY = 0.96f
+            box.animate().scaleX(1f).scaleY(1f).setDuration(220).setInterpolator(EaseOut).start()
         }
         last = value
     }

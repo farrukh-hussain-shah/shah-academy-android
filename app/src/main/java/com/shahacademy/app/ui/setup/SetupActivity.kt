@@ -32,7 +32,6 @@ class SetupActivity : BaseActivity<ActivitySetupBinding>(ActivitySetupBinding::i
         onBackPressedDispatcher.addCallback(this) {
             if (step > 1) goTo(step - 1) else finish()
         }
-        binding.btnBack.setDebouncedClickListener { goTo(step - 1) }
         binding.pill.setDebouncedClickListener { goTo(1) }
         binding.btnContinue.setDebouncedClickListener {
             if (step < STEPS) goTo(step + 1) else complete()
@@ -91,7 +90,6 @@ class SetupActivity : BaseActivity<ActivitySetupBinding>(ActivitySetupBinding::i
                 interpolator = FastOutSlowInInterpolator()
             })
         }
-        binding.btnBack.isVisible = step > 1
         binding.pill.isVisible = step == 2
         binding.progress.setStep(step, animate)
     }

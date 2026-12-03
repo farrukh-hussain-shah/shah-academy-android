@@ -11,42 +11,21 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/headerRow"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/_26sdp"
         android:layout_marginHorizontal="@dimen/_13sdp"
-        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_10sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
-
-        <FrameLayout
-            android:id="@+id/btnBack"
-            android:layout_width="@dimen/_32sdp"
-            android:layout_height="@dimen/_32sdp"
-            android:background="@drawable/bg_back_button"
-            android:contentDescription="@string/back"
-            android:stateListAnimator="@animator/press_scale"
-            android:visibility="gone"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <ImageView
-                android:layout_width="@dimen/_16sdp"
-                android:layout_height="@dimen/_16sdp"
-                android:layout_gravity="center"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_back" />
-        </FrameLayout>
 
         <com.shahacademy.app.ui.views.StepProgressView
             android:id="@+id/progress"
             android:layout_width="0dp"
             android:layout_height="4dp"
-            android:layout_marginStart="@dimen/_13sdp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/pill"
-            app:layout_constraintStart_toEndOf="@id/btnBack"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_goneMarginStart="0dp"
             app:layout_goneMarginEnd="0dp" />
 
         <LinearLayout

@@ -4,7 +4,7 @@ Every image is **Design | App | Diff**. In the diff, gray means the pixel matche
 The top 44 dp (phone status bar) is ignored in the score.
 
 App screenshots are rendered by the UI tests (Robolectric + Roborazzi) at the design size, 375 × 812 dp,
-with a 44 dp status bar. The GitHub Action re-runs this on every push and fails if any screen drops below 85 %.
+with a 44 dp status bar. The GitHub Action re-runs this on every push and fails if any screen drops below 85 %. A second job boots a real Android emulator (API 34, 375 × 812 dp), runs the whole flow and uploads its screenshots as `emulator-screens`.
 
 | # | Screen | Match |
 |---|---|---|
@@ -18,9 +18,9 @@ with a 44 dp status bar. The GitHub Action re-runs this on every push and fails 
 | 08 | Enter the 6-digit code | 91.4% |
 | 09 | Log in to your account | 91.0% |
 | 10 | Welcome back | 94.1% |
-| 11 | Step 1, Commission | 90.0% |
-| 12 | Step 2, Posts | 93.0% |
-| 13 | Step 3, How did you hear | 93.5% |
+| 11 | Step 1, Commission | 87.2% |
+| 12 | Step 2, Posts | 91.8% |
+| 13 | Step 3, How did you hear | 90.7% |
 | 14 | Home (placeholder, no design yet) | – |
 
 Most of the remaining red is anti-aliasing on text edges, the fake status bar icons in the design, and a few dp of
