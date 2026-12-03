@@ -76,21 +76,21 @@
     </style>
 
     <style name="Text.SheetTitle" parent="">
-        <item name="android:textSize">@dimen/_21ssp</item>
+        <item name="android:textSize">@dimen/_22ssp</item>
         <item name="android:textColor">@color/textHeading</item>
         <item name="android:fontFamily">@font/font_bold</item>
         <item name="android:letterSpacing">-0.02</item>
     </style>
 
     <style name="Text.SheetBody" parent="">
-        <item name="android:textSize">@dimen/_12ssp</item>
+        <item name="android:textSize">@dimen/_13ssp</item>
         <item name="android:textColor">@color/textMuted</item>
         <item name="android:fontFamily">@font/font_regular</item>
         <item name="android:lineSpacingMultiplier">1.25</item>
     </style>
 
     <style name="Text.FieldLabel" parent="">
-        <item name="android:textSize">@dimen/_11ssp</item>
+        <item name="android:textSize">@dimen/_12ssp</item>
         <item name="android:textColor">@color/textHeading</item>
         <item name="android:fontFamily">@font/font_semi_bold</item>
     </style>

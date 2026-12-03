@@ -16,6 +16,8 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:padding="@dimen/_11sdp">
 
         <FrameLayout
@@ -35,6 +37,8 @@
         </FrameLayout>
 
         <FrameLayout
+            android:clipChildren="false"
+            android:clipToPadding="false"
             android:layout_width="@dimen/_19sdp"
             android:layout_height="@dimen/_19sdp"
             app:layout_constraintEnd_toEndOf="parent"

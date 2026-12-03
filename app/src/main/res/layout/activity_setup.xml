@@ -22,6 +22,7 @@
             android:id="@+id/progress"
             android:layout_width="0dp"
             android:layout_height="4dp"
+            android:layout_marginEnd="@dimen/_10sdp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/pill"
             app:layout_constraintStart_toStartOf="parent"
@@ -32,7 +33,6 @@
             android:id="@+id/pill"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_26sdp"
-            android:layout_marginStart="@dimen/_13sdp"
             android:background="@drawable/bg_pill"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -48,9 +48,9 @@
                 android:id="@+id/tvPill"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/font_bold"
+                android:fontFamily="@font/font_medium"
                 android:textColor="@color/primary"
-                android:textSize="@dimen/_11ssp" />
+                android:textSize="@dimen/_12ssp" />
 
             <ImageView
                 android:layout_width="@dimen/_13sdp"

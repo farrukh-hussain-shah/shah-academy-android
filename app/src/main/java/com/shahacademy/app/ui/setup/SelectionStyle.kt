@@ -54,10 +54,10 @@ object SelectionStyle {
         radioOn.animate().cancel()
         if (selected) {
             radioOn.alpha = 0f
-            radioOn.scaleX = 0.3f
-            radioOn.scaleY = 0.3f
-            radioOn.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(360)
-                .setInterpolator(OvershootInterpolator(2.6f)).start()
+            radioOn.scaleX = 0.5f
+            radioOn.scaleY = 0.5f
+            radioOn.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(320)
+                .setInterpolator(OvershootInterpolator(1.8f)).start()
         } else {
             radioOn.animate().alpha(0f).scaleX(0.5f).scaleY(0.5f).setDuration(160).start()
         }

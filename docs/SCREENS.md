@@ -10,16 +10,16 @@ with a 44 dp status bar. The GitHub Action re-runs this on every push and fails 
 |---|---|---|
 | 01 | Splash (white) | 99.2% |
 | 02 | Splash (green) | 99.2% |
-| 03 | Onboarding 1, Top educators | 87.1% |
-| 04 | Onboarding 2, Every MCQ explained | 88.6% |
-| 05 | Onboarding 3, Everything in one app | 89.5% |
-| 06 | Create your account | 90.1% |
-| 07 | Verify your phone number | 91.9% |
-| 08 | Enter the 6-digit code | 91.4% |
-| 09 | Log in to your account | 91.0% |
-| 10 | Welcome back | 94.1% |
+| 03 | Onboarding 1, Top educators | 90.2% |
+| 04 | Onboarding 2, Every MCQ explained | 89.3% |
+| 05 | Onboarding 3, Everything in one app | 90.9% |
+| 06 | Create your account | 91.0% |
+| 07 | Verify your phone number | 92.4% |
+| 08 | Enter the 6-digit code | 90.1% |
+| 09 | Log in to your account | 91.5% |
+| 10 | Welcome back | 93.4% |
 | 11 | Step 1, Commission | 87.2% |
-| 12 | Step 2, Posts | 91.8% |
+| 12 | Step 2, Posts | 91.9% |
 | 13 | Step 3, How did you hear | 90.7% |
 | 14 | Home (placeholder, no design yet) | – |
 
