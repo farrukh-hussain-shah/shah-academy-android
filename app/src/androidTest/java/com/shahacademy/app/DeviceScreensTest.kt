@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import androidx.recyclerview.widget.RecyclerView
@@ -14,6 +15,12 @@ import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
 import com.shahacademy.app.ui.SplashActivity
 import com.shahacademy.app.ui.auth.AuthActivity
+import com.shahacademy.app.ui.quiz.QuizActivity
+import com.shahacademy.app.ui.quiz.QuizResultActivity
+import com.shahacademy.app.ui.quiz.QuizSession
+import com.shahacademy.app.ui.quiz.ReviewAnswersActivity
+import com.shahacademy.app.data.model.response.quiz.McqTestResponse
+import com.google.gson.Gson
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -124,8 +131,50 @@ class DeviceScreensTest {
         shot("10_auth_welcome_back")
     }
 
-    private fun launch(target: Class<out Activity>) {
-        context.startActivity(Intent(context, target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+    @Test
+    fun quizFlow() {
+        launch(QuizActivity::class.java) {
+            it.putExtra(QuizActivity.EXTRA_TEST_ID, 9001).putExtra(QuizActivity.EXTRA_START_INDEX, 6)
+        }
+        waitUntil { (it.findViewById<ViewGroup>(R.id.options)?.childCount ?: 0) == 4 }
+        Thread.sleep(1500)
+        shot("18_quiz_question")
+        onMain { it.findViewById<ViewGroup>(R.id.options).getChildAt(1).performClick() }
+        Thread.sleep(900)
+        shot("19_quiz_selected")
+        click(R.id.btnPrimary)
+        Thread.sleep(1500)
+        shot("20_quiz_checked")
+
+        seedSession()
+        launch(QuizResultActivity::class.java)
+        Thread.sleep(2200)
+        shot("21_quiz_result")
+
+        click(R.id.btnReview)
+        waitUntil { it is ReviewAnswersActivity && (it.findViewById<RecyclerView>(R.id.rvReview)?.childCount ?: 0) > 2 }
+        Thread.sleep(1500)
+        shot("22_review_answers")
+    }
+
+    private fun seedSession() {
+        val json = context.assets.open("fake_api/mcq_test.json").bufferedReader().use { it.readText() }
+        val test = Gson().fromJson(json, McqTestResponse::class.java)
+        QuizSession.start(test)
+        val wrong = setOf(2, 7, 13)
+        test.questions.orEmpty().forEach { q ->
+            when {
+                q.id == 3 -> Unit
+                q.id in wrong -> QuizSession.answers[q.id] = q.options.orEmpty().first { it.key != q.correctKey }.key
+                else -> QuizSession.answers[q.id] = q.correctKey
+            }
+        }
+        QuizSession.flagged += setOf(1, 9)
+        QuizSession.elapsedMs = 872_000L
+    }
+
+    private fun launch(target: Class<out Activity>, extras: (Intent) -> Intent = { it }) {
+        context.startActivity(extras(Intent(context, target)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         waitUntil { target.isInstance(it) }
     }
 
