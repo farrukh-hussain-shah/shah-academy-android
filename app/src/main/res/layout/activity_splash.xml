@@ -33,7 +33,7 @@
 
         <ImageView
             android:id="@+id/ivCap"
-            android:padding="@dimen/_3sdp"
+            android:padding="@dimen/_1sdp"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:contentDescription="@string/app_name"
