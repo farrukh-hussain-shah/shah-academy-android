@@ -107,11 +107,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     private fun bind(data: HomeResponse) {
         if (bound) return
         bound = true
-        val banners = data.banners.orEmpty()
+        val banners = data.banners.orEmpty().sortedBy { it.position }
         bannerAdapter.setItems(banners)
         binding.dots.setCount(banners.size)
-        subjectAdapter.setItems(data.subjects.orEmpty())
-        prepareAdapter.setItems(data.prepare.orEmpty())
+        subjectAdapter.setItems(data.subjects.orEmpty().sortedBy { it.position })
+        prepareAdapter.setItems(data.prepare.orEmpty().sortedBy { it.position })
         binding.rvSubjects.scheduleLayoutAnimation()
         binding.rvPrepare.scheduleLayoutAnimation()
         binding.vpBanner.enterUp(duration = 560, distanceDp = 16f)

@@ -10,7 +10,7 @@ class SubjectAdapter : BaseAdapter<Subject, ItemSubjectBinding>(ItemSubjectBindi
     override fun bind(binding: ItemSubjectBinding, item: Subject) {
         binding.tvName.text = item.name
         binding.tvTeacher.text = item.teacher
-        binding.tvCode.text = item.code
+        binding.tvCode.text = item.badge
         binding.ivTeacher.setImageResource(binding.root.context.drawableByName(item.image))
     }
 }

@@ -8,6 +8,7 @@ data class HomeResponse(
 
 data class HomeBanner(
     val id: String,
+    val position: Int = 0,
     val title: String,
     val body: String,
     val cta: String,
@@ -16,14 +17,18 @@ data class HomeBanner(
 
 data class Subject(
     val id: Int,
-    val name: String,
     val code: String,
+    val position: Int = 0,
+    val name: String,
     val teacher: String,
     val image: String?
-)
+) {
+    val badge: String get() = code.filter { it.isLetter() }.take(2).uppercase()
+}
 
 data class PrepareItem(
     val id: String,
+    val position: Int = 0,
     val title: String,
     val subtitle: String,
     val icon: String?,
