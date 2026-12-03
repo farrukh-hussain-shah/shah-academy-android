@@ -48,7 +48,7 @@
                 android:id="@+id/tvPill"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/font_medium"
+                android:fontFamily="@font/font_semi_bold"
                 android:textColor="@color/primary"
                 android:textSize="@dimen/_12ssp" />
 

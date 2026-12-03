@@ -18,8 +18,8 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:importantForAccessibility="no"
-            android:scaleX="1.25"
-            android:scaleY="1.25"
+            android:scaleX="0.95"
+            android:scaleY="0.95"
             android:src="@drawable/ic_cap"
             app:tint="@color/primary" />
     </FrameLayout>
@@ -41,7 +41,7 @@
         android:id="@+id/tvSkip"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/font_semi_bold"
+        android:fontFamily="@font/font_medium"
         android:padding="@dimen/_6sdp"
         android:layout_marginEnd="-6dp"
         android:text="@string/skip"
