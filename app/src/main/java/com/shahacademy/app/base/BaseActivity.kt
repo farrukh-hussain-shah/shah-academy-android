@@ -124,11 +124,6 @@ abstract class BaseActivity<VB : ViewBinding>(
         unregisterNetworkCallback()
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        _binding = null
-    }
-
     override fun finish() {
         super.finish()
         if (Build.VERSION.SDK_INT < 34) {
