@@ -14,19 +14,8 @@ abstract class TabFragment(@StringRes private val title: Int) :
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.tvTitle.setText(title)
-        bindContent()
         binding.tvTitle.enterUp()
         binding.tvBody.enterUp(delay = 80)
-    }
-
-    open fun bindContent() = Unit
-}
-
-class HomeFragment : TabFragment(R.string.home_greeting) {
-    override fun bindContent() {
-        if (prefs.commissionCode.isNotBlank()) {
-            binding.tvBody.text = getString(R.string.home_body, prefs.commissionCode, prefs.postTitle)
-        }
     }
 }
 

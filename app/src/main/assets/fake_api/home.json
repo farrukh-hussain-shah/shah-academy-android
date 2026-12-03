@@ -1,0 +1,23 @@
+{
+  "banners": [
+    { "id": "start", "title": "Start your preparation", "body": "Pick a subject and begin with your first lecture.", "cta": "Start learning", "icon": "ic_book_open" },
+    { "id": "mock", "title": "Take a mock test", "body": "Timed full-length tests, just like the real exam.", "cta": "Start test", "icon": "ic_prep_mock" },
+    { "id": "papers", "title": "Solve past papers", "body": "Real exam questions, solved and explained.", "cta": "Open papers", "icon": "ic_feat_papers" },
+    { "id": "quiz", "title": "Daily quick quiz", "body": "Ten questions a day keeps the exam stress away.", "cta": "Play quiz", "icon": "ic_prep_quiz" }
+  ],
+  "subjects": [
+    { "id": 1, "name": "English", "icon": "ic_subj_english" },
+    { "id": 2, "name": "General Knowledge", "icon": "ic_subj_globe" },
+    { "id": 3, "name": "Pakistan Studies", "icon": "ic_subj_landmark" },
+    { "id": 4, "name": "Current Affairs", "icon": "ic_subj_news" },
+    { "id": 5, "name": "Islamiat", "icon": "ic_subj_moon" },
+    { "id": 6, "name": "Everyday Science", "icon": "ic_subj_flask" },
+    { "id": 7, "name": "Maths", "icon": "ic_subj_maths" }
+  ],
+  "prepare": [
+    { "id": "past_papers", "title": "Past Papers", "subtitle": "Solve real exam questions", "icon": "ic_feat_papers" },
+    { "id": "mock_tests", "title": "Mock Tests", "subtitle": "Timed full-length tests", "icon": "ic_prep_mock" },
+    { "id": "lectures", "title": "Lectures", "subtitle": "Learn chapter by chapter", "icon": "ic_prep_lectures" },
+    { "id": "quizzes", "title": "Quizzes", "subtitle": "Quick topic-wise practice", "icon": "ic_prep_quiz" }
+  ]
+}

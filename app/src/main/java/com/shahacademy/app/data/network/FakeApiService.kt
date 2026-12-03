@@ -8,6 +8,7 @@ import com.shahacademy.app.data.model.request.VerifyOtpRequest
 import com.shahacademy.app.data.model.response.auth.AuthResponse
 import com.shahacademy.app.data.model.response.auth.SendOtpResponse
 import com.shahacademy.app.data.model.response.onboarding.OnboardingDataResponse
+import com.shahacademy.app.data.model.response.home.HomeResponse
 import kotlinx.coroutines.delay
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
@@ -22,6 +23,12 @@ class FakeApiService(
         delay(450)
         val json = context.assets.open("fake_api/onboarding.json").bufferedReader().use { it.readText() }
         return Response.success(gson.fromJson(json, OnboardingDataResponse::class.java))
+    }
+
+    override suspend fun getHome(): Response<HomeResponse> {
+        delay(350)
+        val json = context.assets.open("fake_api/home.json").bufferedReader().use { it.readText() }
+        return Response.success(gson.fromJson(json, HomeResponse::class.java))
     }
 
     override suspend fun googleSignIn(body: GoogleSignInRequest): Response<AuthResponse> {
