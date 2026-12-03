@@ -17,6 +17,7 @@ import com.shahacademy.app.ui.auth.AuthActivity
 import com.shahacademy.app.ui.home.MainActivity
 import com.shahacademy.app.ui.onboarding.OnboardingActivity
 import com.shahacademy.app.ui.setup.SetupActivity
+import com.shahacademy.app.ui.pastpapers.PastPapersActivity
 import com.shahacademy.app.utils.AppPrefs
 import com.shahacademy.app.ui.extensions.hideProgress
 import com.shahacademy.app.ui.extensions.showProgress
@@ -220,6 +221,30 @@ class ScreenshotTest {
             }
             idle(1500)
             s.act { shot(it, "14_home") }
+        }
+    }
+
+    @Test
+    fun pastPapers() {
+        ActivityScenario.launch(PastPapersActivity::class.java).use { s ->
+            val end = System.currentTimeMillis() + 15000
+            var loaded = false
+            while (!loaded && System.currentTimeMillis() < end) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { loaded = it.view<RecyclerView>(R.id.rvPapers).childCount > 3 }
+            }
+            idle(1500)
+            s.act { shot(it, "16_past_papers") }
+            s.act { (it.findViewById<android.view.View>(2023) as android.widget.Checkable).isChecked = true }
+            var filtered = false
+            val until = System.currentTimeMillis() + 5000
+            while (!filtered && System.currentTimeMillis() < until) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { filtered = it.view<RecyclerView>(R.id.rvPapers).adapter!!.itemCount == 1 + 1 + 4 }
+            }
+            assertTrue(filtered)
         }
     }
 }

@@ -1,0 +1,24 @@
+{
+  "commissionCode": "PPSC",
+  "postTitle": "Sub Inspector",
+  "logo": "ic_logo_ppsc",
+  "total": 10,
+  "years": [
+    { "year": 2024, "position": 1, "count": 3, "papers": [
+      { "id": 2401, "position": 1, "title": "Exam 1", "session": "Morning", "examDate": "2024-06-15", "questions": 100, "solved": true },
+      { "id": 2402, "position": 2, "title": "Exam 2", "session": "Evening", "examDate": "2024-07-20", "questions": 100, "solved": true },
+      { "id": 2403, "position": 3, "title": "Exam 3", "session": "Morning", "examDate": null, "questions": 100, "solved": true }
+    ] },
+    { "year": 2023, "position": 2, "count": 4, "papers": [
+      { "id": 2301, "position": 1, "title": "Exam 1", "session": "Morning", "examDate": null, "questions": 100, "solved": true },
+      { "id": 2302, "position": 2, "title": "Exam 2", "session": "Evening", "examDate": null, "questions": 100, "solved": true },
+      { "id": 2303, "position": 3, "title": "Exam 3", "session": "Morning", "examDate": "2023-09-02", "questions": 100, "solved": true },
+      { "id": 2304, "position": 4, "title": "Exam 4", "session": "Evening", "examDate": "2023-11-18", "questions": 100, "solved": true }
+    ] },
+    { "year": 2022, "position": 3, "count": 3, "papers": [
+      { "id": 2201, "position": 1, "title": "Exam 1", "session": "Morning", "examDate": "2022-05-21", "questions": 100, "solved": true },
+      { "id": 2202, "position": 2, "title": "Exam 2", "session": "Evening", "examDate": "2022-08-27", "questions": 100, "solved": true },
+      { "id": 2203, "position": 3, "title": "Exam 3", "session": "Morning", "examDate": null, "questions": 100, "solved": true }
+    ] }
+  ]
+}

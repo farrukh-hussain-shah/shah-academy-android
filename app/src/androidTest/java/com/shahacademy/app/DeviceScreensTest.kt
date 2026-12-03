@@ -95,6 +95,11 @@ class DeviceScreensTest {
         waitFor(R.id.bottomNavigation)
         Thread.sleep(3800)
         shot("14_home")
+
+        clickItem(R.id.rvPrepare, 0)
+        waitUntil { (it.findViewById<RecyclerView>(R.id.rvPapers)?.childCount ?: 0) > 3 }
+        Thread.sleep(1500)
+        shot("16_past_papers")
     }
 
     @Test

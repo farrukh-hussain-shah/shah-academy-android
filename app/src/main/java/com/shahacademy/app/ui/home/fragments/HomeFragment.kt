@@ -25,6 +25,7 @@ import com.shahacademy.app.ui.extensions.setDebouncedClickListener
 import com.shahacademy.app.ui.home.fragments.adapters.BannerAdapter
 import com.shahacademy.app.ui.home.fragments.adapters.PrepareAdapter
 import com.shahacademy.app.ui.home.fragments.adapters.SubjectAdapter
+import com.shahacademy.app.ui.pastpapers.PastPapersActivity
 import com.shahacademy.app.ui.setup.SetupActivity
 import com.shahacademy.app.utils.Resource
 import kotlinx.coroutines.Job
@@ -63,6 +64,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         binding.rvSubjects.layoutAnimation = AnimationUtils.loadLayoutAnimation(requireContext(), R.anim.layout_slide_in)
         binding.rvPrepare.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.rvPrepare.adapter = prepareAdapter
+        prepareAdapter.setOnItemClickListener { item, _ ->
+            if (item.type == TYPE_PAST_PAPERS) start<PastPapersActivity>()
+        }
         binding.rvPrepare.layoutAnimation = AnimationUtils.loadLayoutAnimation(requireContext(), R.anim.layout_rise)
 
         playHeader()
@@ -150,5 +154,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     companion object {
         private const val AUTO_SCROLL_MS = 4500L
         private const val DEMO_LOADING_MS = 2500L
+        private const val TYPE_PAST_PAPERS = "PAST_PAPERS"
     }
 }

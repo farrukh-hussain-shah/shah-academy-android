@@ -82,6 +82,15 @@
     <string name="nav_courses">Courses</string>
     <string name="nav_practice">Practice</string>
     <string name="nav_profile">Profile</string>
+    <string name="past_papers">Past Papers</string>
+    <string name="search_papers">Search by year or paper</string>
+    <string name="all">All</string>
+    <string name="papers_count">%1$d papers</string>
+    <string name="past_papers_stats">%1$d papers  •  %2$d years  •  %3$s</string>
+    <string name="all_solved">All solved</string>
+    <string name="solved_of">%1$d of %2$d solved</string>
+    <string name="paper_title">Past Paper  •  Exam %1$d</string>
+    <string name="no_papers">No papers match your search</string>
     <string name="premium">Premium</string>
     <string name="your_subjects">Your Subjects</string>
     <string name="see_all">See All</string>

@@ -22,6 +22,7 @@ with a 44 dp status bar. The GitHub Action re-runs this on every push and fails 
 | 12 | Step 2, Posts | 91.9% |
 | 13 | Step 3, How did you hear | 90.7% |
 | 14 | Home | 89.1% |
+| 16 | Past Papers | 90.8% |
 
 Most of the remaining red is anti-aliasing on text edges, the fake status bar icons in the design, and a few dp of
 size difference because `sdp`/`ssp` scale in 30 dp steps.
@@ -75,3 +76,6 @@ size difference because `sdp`/`ssp` scale in 30 dp steps.
 ```
 
 Results: `app/build/outputs/roborazzi/` (screenshots) and `app/build/outputs/design-match/` (comparisons and `report.md`).
+
+## 16 Past Papers
+![16](screens/16_past_papers.png)
