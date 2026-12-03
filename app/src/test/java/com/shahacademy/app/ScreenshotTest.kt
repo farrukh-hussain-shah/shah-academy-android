@@ -23,6 +23,7 @@ import com.shahacademy.app.ui.quiz.QuizActivity
 import com.shahacademy.app.ui.quiz.QuizResultActivity
 import com.shahacademy.app.ui.quiz.QuizSession
 import com.shahacademy.app.ui.quiz.ReviewAnswersActivity
+import com.shahacademy.app.ui.quiz.ReviewQuestionActivity
 import com.shahacademy.app.data.model.response.quiz.McqTestResponse
 import com.shahacademy.app.utils.AppPrefs
 import com.shahacademy.app.ui.extensions.hideProgress
@@ -338,6 +339,34 @@ class ScreenshotTest {
             }
             idle(1200)
             s.act { shot(it, "22_review_answers") }
+            s.act {
+                val card = it.view<RecyclerView>(R.id.rvReview).findViewHolderForAdapterPosition(1)!!.itemView.findViewById<android.view.View>(R.id.card)
+                assertTrue(card.performClick())
+                val next = org.robolectric.Shadows.shadowOf(it).nextStartedActivity
+                assertTrue(next.component?.className == ReviewQuestionActivity::class.java.name)
+            }
+        }
+    }
+
+    @Test
+    fun reviewQuestion() {
+        seedSession()
+        val ctx = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        val intent = ReviewQuestionActivity.intent(ctx, QuizSession.questions.map { it.id }, 1)
+        ActivityScenario.launch<ReviewQuestionActivity>(intent).use { s ->
+            idle(1200)
+            s.act {
+                assertTrue(it.view<android.view.ViewGroup>(R.id.options).childCount == 4)
+                assertTrue(!it.view<android.view.View>(R.id.tvStatus).isShown)
+                shot(it, "23_review_question")
+            }
+            s.act { it.view<android.view.View>(R.id.btnNext).performClick() }
+            idle(1200)
+            s.act {
+                assertTrue(it.view<android.widget.TextView>(R.id.tvCounter).text.toString() == "Question 3 of 20")
+                assertTrue(it.view<android.view.View>(R.id.tvStatus).isShown)
+                shot(it, "24_review_skipped")
+            }
         }
     }
 }

@@ -4,10 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.animation.OvershootInterpolator
-import android.widget.TextView
 import androidx.activity.viewModels
-import androidx.core.content.ContextCompat
-import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
@@ -38,9 +35,6 @@ class QuizActivity : BaseActivity<ActivityQuizBinding>(ActivityQuizBinding::infl
     private val viewModel: QuizViewModel by viewModels()
     private val rows = mutableListOf<Pair<String, ItemOptionBinding>>()
     private var started = false
-
-    private val semiBold by lazy { ResourcesCompat.getFont(this, R.font.font_semi_bold) }
-    private val regular by lazy { ResourcesCompat.getFont(this, R.font.font_regular) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -98,7 +92,7 @@ class QuizActivity : BaseActivity<ActivityQuizBinding>(ActivityQuizBinding::infl
 
         val bind = {
             binding.tvQuestion.text = q.text
-            bindRepeated(q)
+            bindRepeated(binding.repeatedCard, binding.tvRepeated, binding.repeatedChips, q)
             bindOptions(q)
             binding.rowExplain.isVisible = false
             setFooter(checked = false)
@@ -115,24 +109,6 @@ class QuizActivity : BaseActivity<ActivityQuizBinding>(ActivityQuizBinding::infl
             binding.questionBlock.translationX = 32.dp
             binding.questionBlock.animate().alpha(1f).translationX(0f).setDuration(320).setInterpolator(EaseOut).start()
         }.start()
-    }
-
-    private fun bindRepeated(q: McqQuestion) {
-        val repeated = q.repeated.orEmpty()
-        binding.repeatedCard.isVisible = repeated.isNotEmpty()
-        binding.tvRepeated.text = getString(R.string.repeated_times, repeated.sumOf { it.count })
-        binding.repeatedChips.removeAllViews()
-        val inflater = LayoutInflater.from(this)
-        val green = ContextCompat.getColor(this, R.color.primary)
-        repeated.forEach { r ->
-            val chip = inflater.inflate(R.layout.item_repeated_chip, binding.repeatedChips, false) as TextView
-            val text = android.text.SpannableStringBuilder(r.code).append("  ")
-            val start = text.length
-            text.append("×${r.count}")
-            text.setSpan(android.text.style.ForegroundColorSpan(green), start, text.length, 0)
-            chip.text = text
-            binding.repeatedChips.addView(chip)
-        }
     }
 
     private fun bindOptions(q: McqQuestion) {
@@ -160,7 +136,7 @@ class QuizActivity : BaseActivity<ActivityQuizBinding>(ActivityQuizBinding::infl
         if (viewModel.checked || viewModel.selectedKey == key) return
         viewModel.selectedKey = key
         binding.root.haptic(Haptic.TICK)
-        rows.forEach { (k, row) -> styleRow(row, if (k == key) RowState.SELECTED else RowState.IDLE) }
+        rows.forEach { (k, row) -> row.applyState(if (k == key) OptionState.SELECTED else OptionState.IDLE) }
         rows.firstOrNull { it.first == key }?.second?.tvLetter?.let { letter ->
             letter.scaleX = 0.8f
             letter.scaleY = 0.8f
@@ -179,8 +155,8 @@ class QuizActivity : BaseActivity<ActivityQuizBinding>(ActivityQuizBinding::infl
 
         rows.forEach { (key, row) ->
             when {
-                key == q.correctKey -> styleRow(row, RowState.RIGHT)
-                key == selected -> styleRow(row, RowState.WRONG)
+                key == q.correctKey -> row.applyState(OptionState.RIGHT)
+                key == selected -> row.applyState(OptionState.WRONG)
                 else -> row.root.animate().alpha(0f).setDuration(160).withEndAction { row.root.visibility = View.GONE }.start()
             }
         }
@@ -236,37 +212,6 @@ class QuizActivity : BaseActivity<ActivityQuizBinding>(ActivityQuizBinding::infl
             binding.ivFlag.scaleX = 0.7f
             binding.ivFlag.scaleY = 0.7f
             binding.ivFlag.animate().scaleX(1f).scaleY(1f).setDuration(280).setInterpolator(OvershootInterpolator(2.5f)).start()
-        }
-    }
-
-    private enum class RowState { IDLE, SELECTED, WRONG, RIGHT }
-
-    private fun styleRow(row: ItemOptionBinding, state: RowState) {
-        val white = ContextCompat.getColor(this, R.color.white)
-        when (state) {
-            RowState.IDLE -> {
-                row.root.setBackgroundResource(R.drawable.bg_option_idle)
-                row.tvLetter.setBackgroundResource(R.drawable.bg_letter_idle)
-                row.tvLetter.setTextColor(0xFF4B5563.toInt())
-                row.tvText.typeface = regular
-            }
-            RowState.SELECTED -> {
-                row.root.setBackgroundResource(R.drawable.bg_option_selected)
-                row.tvLetter.setBackgroundResource(R.drawable.bg_letter_selected)
-                row.tvLetter.setTextColor(white)
-                row.tvText.typeface = regular
-            }
-            RowState.WRONG, RowState.RIGHT -> {
-                val right = state == RowState.RIGHT
-                row.root.setBackgroundResource(if (right) R.drawable.bg_option_right else R.drawable.bg_option_wrong)
-                row.tvLetter.setBackgroundResource(if (right) R.drawable.bg_letter_right else R.drawable.bg_letter_wrong)
-                row.tvLetter.setTextColor(white)
-                row.ivStatus.setImageResource(if (right) R.drawable.ic_check_correct else R.drawable.ic_x_red)
-                row.ivStatus.scaleX = 0.4f
-                row.ivStatus.scaleY = 0.4f
-                row.ivStatus.animate().alpha(1f).scaleX(1f).scaleY(1f).setStartDelay(120).setDuration(320)
-                    .setInterpolator(OvershootInterpolator(2.5f)).start()
-            }
         }
     }
 

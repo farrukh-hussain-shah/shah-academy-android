@@ -104,7 +104,10 @@
     <string name="flag">Flag question</string>
     <string name="check_answer">Check Answer</string>
     <string name="question_of">Question %1$d of %2$d</string>
-    <string name="repeated_times">Repeated %1$d times in past papers</string>
+    <plurals name="repeated_times">
+        <item quantity="one">Repeated %1$d time in past papers</item>
+        <item quantity="other">Repeated %1$d times in past papers</item>
+    </plurals>
     <string name="correct">Correct</string>
     <string name="incorrect">Incorrect</string>
     <string name="skipped">Skipped</string>
@@ -124,6 +127,8 @@
     <string name="filter_incorrect">Incorrect %1$d</string>
     <string name="filter_skipped">Skipped %1$d</string>
     <string name="filter_flagged">Flagged %1$d</string>
+    <string name="previous">Previous</string>
+    <string name="done">Done</string>
     <string name="nothing_here">Nothing here</string>
     <string name="premium">Premium</string>
     <string name="your_subjects">Your Subjects</string>

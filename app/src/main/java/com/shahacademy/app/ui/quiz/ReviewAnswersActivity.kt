@@ -22,7 +22,9 @@ import com.shahacademy.app.ui.extensions.setDebouncedClickListener
 
 class ReviewAnswersActivity : BaseActivity<ActivityReviewAnswersBinding>(ActivityReviewAnswersBinding::inflate) {
 
-    private val adapter = ReviewAdapter()
+    private val adapter = ReviewAdapter { position ->
+        openQuestion(position)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,12 +60,27 @@ class ReviewAnswersActivity : BaseActivity<ActivityReviewAnswersBinding>(Activit
         adapter.submitList(questions)
     }
 
-    private class ReviewAdapter : ListAdapter<McqQuestion, ReviewAdapter.Holder>(Diff) {
+    private fun openQuestion(position: Int) {
+        val ids = adapter.currentList.map { it.id }
+        startActivity(ReviewQuestionActivity.intent(this, ids, position))
+        applyOpenTransition()
+    }
+
+    private class ReviewAdapter(private val onClick: (Int) -> Unit) : ListAdapter<McqQuestion, ReviewAdapter.Holder>(Diff) {
 
         class Holder(val binding: ItemReviewBinding) : RecyclerView.ViewHolder(binding.root)
 
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-            Holder(ItemReviewBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
+            val holder = Holder(ItemReviewBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+            holder.binding.card.setDebouncedClickListener {
+                val position = holder.bindingAdapterPosition
+                if (position != RecyclerView.NO_POSITION) {
+                    it.haptic()
+                    onClick(position)
+                }
+            }
+            return holder
+        }
 
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val q = getItem(position)

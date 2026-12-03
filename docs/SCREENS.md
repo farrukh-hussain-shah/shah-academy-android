@@ -103,3 +103,9 @@ Results: `app/build/outputs/roborazzi/` (screenshots) and `app/build/outputs/des
 
 ## 22 Review answers
 ![22](screens/22_review_answers.png)
+
+## 23 Review question (wrong answer)
+![23](screens/23_review_question.png)
+
+## 24 Review question (not attempted)
+![24](screens/24_review_skipped.png)
