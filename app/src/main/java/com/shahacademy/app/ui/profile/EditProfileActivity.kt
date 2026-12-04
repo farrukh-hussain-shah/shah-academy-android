@@ -2,7 +2,8 @@ package com.shahacademy.app.ui.profile
 
 import android.app.Activity
 import android.app.DatePickerDialog
-import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.util.Patterns
@@ -26,6 +27,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.bumptech.glide.Glide
+import com.canhub.cropper.CropImageContract
+import com.canhub.cropper.CropImageContractOptions
+import com.canhub.cropper.CropImageOptions
+import com.canhub.cropper.CropImageView
 import com.shahacademy.app.R
 import com.shahacademy.app.base.BaseActivity
 import com.shahacademy.app.data.model.request.UpdateProfileRequest
@@ -44,7 +49,10 @@ import com.shahacademy.app.ui.extensions.setLoading
 import com.shahacademy.app.ui.generalSheets.BottomOptions
 import com.shahacademy.app.utils.Resource
 import com.shahacademy.app.utils.collectResource
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 import java.util.Calendar
 
 class EditProfileActivity : BaseActivity<ActivityEditProfileBinding>(ActivityEditProfileBinding::inflate) {
@@ -58,7 +66,12 @@ class EditProfileActivity : BaseActivity<ActivityEditProfileBinding>(ActivityEdi
     private var saving = false
 
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) onPhotoPicked(uri)
+        if (uri != null) cropPhoto.launch(CropImageContractOptions(uri, cropOptions()))
+    }
+
+    private val cropPhoto = registerForActivityResult(CropImageContract()) { result ->
+        val uri = result.uriContent
+        if (result.isSuccessful && uri != null) onPhotoPicked(uri)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -297,10 +310,44 @@ class EditProfileActivity : BaseActivity<ActivityEditProfileBinding>(ActivityEdi
         }
     }
 
+    private fun cropOptions() = CropImageOptions(
+        imageSourceIncludeCamera = false,
+        imageSourceIncludeGallery = true,
+        cropShape = CropImageView.CropShape.OVAL,
+        guidelines = CropImageView.Guidelines.ON_TOUCH,
+        fixAspectRatio = true,
+        aspectRatioX = 1,
+        aspectRatioY = 1,
+        outputCompressFormat = Bitmap.CompressFormat.JPEG,
+        outputCompressQuality = 95,
+        outputRequestWidth = AVATAR_SIZE,
+        outputRequestHeight = AVATAR_SIZE,
+        outputRequestSizeOptions = CropImageView.RequestSizeOptions.RESIZE_INSIDE,
+        activityTitle = getString(R.string.change_photo),
+        toolbarColor = ContextCompat.getColor(this, R.color.primary),
+        toolbarTitleColor = Color.WHITE,
+        toolbarBackButtonColor = Color.WHITE,
+        activityMenuIconColor = Color.WHITE,
+        activityMenuTextColor = Color.WHITE,
+        cropMenuCropButtonTitle = getString(R.string.done),
+        borderLineColor = Color.WHITE,
+        borderCornerColor = Color.WHITE,
+        backgroundColor = 0x99000000.toInt()
+    )
+
     private fun onPhotoPicked(uri: Uri) {
-        runCatching { contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
-        viewModel.draft?.avatarUrl = uri.toString()
-        renderAvatar()
+        lifecycleScope.launch {
+            val saved = withContext(Dispatchers.IO) {
+                runCatching {
+                    val file = File(filesDir, "avatar_${System.currentTimeMillis()}.jpg")
+                    contentResolver.openInputStream(uri)?.use { input -> file.outputStream().use { input.copyTo(it) } }
+                    filesDir.listFiles { f -> f.name.startsWith("avatar_") && f != file }?.forEach { it.delete() }
+                    Uri.fromFile(file).toString()
+                }.getOrNull()
+            } ?: return@launch
+            viewModel.draft?.avatarUrl = saved
+            renderAvatar()
+        }
     }
 
     private fun save() {
@@ -355,6 +402,7 @@ class EditProfileActivity : BaseActivity<ActivityEditProfileBinding>(ActivityEdi
         private const val KEY_YEAR = "profile_year"
         private const val KEY_COMMISSION = "profile_commission"
         private const val KEY_POST = "profile_post"
+        private const val AVATAR_SIZE = 720
 
         fun initialsOf(name: String?): String =
             name.orEmpty().trim().split(" ").filter { it.isNotBlank() }.take(2).joinToString("") { it.first().uppercase() }

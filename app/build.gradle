@@ -83,6 +83,7 @@ dependencies {
     implementation libs.okhttp.logging
     implementation libs.glide
     implementation libs.lottie
+    implementation libs.image.cropper
 
     testImplementation libs.junit
     testImplementation libs.robolectric
