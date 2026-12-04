@@ -29,6 +29,9 @@ with a 44 dp status bar. The GitHub Action re-runs this on every push and fails 
 | 20 | Quiz answer checked | 87.9% |
 | 21 | Quiz result | 93.0% |
 | 22 | Review answers | 91.0% |
+| 25 | Change exam | 89.6% |
+| 26 | Change exam, posts | 93.4% |
+| 27 | Exam changed toast | 86.8% |
 
 Most of the remaining red is anti-aliasing on text edges, the fake status bar icons in the design, and a few dp of
 size difference because `sdp`/`ssp` scale in 30 dp steps.
@@ -109,3 +112,12 @@ Results: `app/build/outputs/roborazzi/` (screenshots) and `app/build/outputs/des
 
 ## 24 Review question (not attempted)
 ![24](screens/24_review_skipped.png)
+
+## 25 Change exam
+![25](screens/25_change_exam.png)
+
+## 26 Change exam, posts
+![26](screens/26_change_exam_posts.png)
+
+## 27 Exam changed
+![27](screens/27_exam_changed.png)

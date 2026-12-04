@@ -10,7 +10,10 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.os.Build
 import android.os.SystemClock
+import android.view.Gravity
 import android.view.HapticFeedbackConstants
+import android.view.LayoutInflater
+import android.widget.FrameLayout
 import android.view.View
 import android.view.animation.OvershootInterpolator
 import android.view.animation.PathInterpolator
@@ -28,6 +31,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.google.android.material.button.MaterialButton
 import com.shahacademy.app.R
+import com.shahacademy.app.databinding.ViewToastCardBinding
 import com.shahacademy.app.ui.generalSheets.ProgressDialog
 import com.google.android.material.progressindicator.CircularProgressIndicatorSpec
 import com.google.android.material.progressindicator.IndeterminateDrawable
@@ -200,4 +204,34 @@ fun View.haptic(type: Haptic = Haptic.CLICK) {
         Haptic.ERROR -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS
     }
     performHapticFeedback(constant)
+}
+
+fun Activity.showToastCard(title: String, body: String, bottomOffset: Int = 0, durationMs: Long = 3200) {
+    val content = findViewById<FrameLayout>(android.R.id.content) ?: return
+    content.findViewWithTag<View>(R.id.tag_toast_card)?.let { old ->
+        old.animate().cancel()
+        content.removeView(old)
+    }
+    val card = ViewToastCardBinding.inflate(LayoutInflater.from(this), content, false)
+    card.tvTitle.text = title
+    card.tvBody.text = body
+    val side = resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._13sdp)
+    card.root.tag = R.id.tag_toast_card
+    content.addView(card.root, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT).apply {
+        gravity = Gravity.BOTTOM
+        marginStart = side
+        marginEnd = side
+        bottomMargin = bottomOffset + resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._10sdp)
+    })
+    card.root.alpha = 0f
+    card.root.translationY = 24.dp
+    card.root.animate().alpha(1f).translationY(0f).setDuration(320).setInterpolator(EaseOut).start()
+    card.ivCheck.scaleX = 0.3f
+    card.ivCheck.scaleY = 0.3f
+    card.ivCheck.animate().scaleX(1f).scaleY(1f).setStartDelay(160).setDuration(320).setInterpolator(OvershootInterpolator(2.4f)).start()
+    card.root.postDelayed({
+        card.root.animate().alpha(0f).translationY(16.dp).setDuration(220).withEndAction {
+            content.removeView(card.root)
+        }.start()
+    }, durationMs)
 }

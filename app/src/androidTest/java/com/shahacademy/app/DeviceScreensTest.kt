@@ -15,6 +15,10 @@ import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
 import com.shahacademy.app.ui.SplashActivity
 import com.shahacademy.app.ui.auth.AuthActivity
+import com.shahacademy.app.ui.home.MainActivity
+import com.shahacademy.app.ui.home.changeExam.ChangeExamSheet
+import com.shahacademy.app.utils.AppPrefs
+import androidx.fragment.app.FragmentActivity
 import com.shahacademy.app.ui.quiz.QuizActivity
 import com.shahacademy.app.ui.quiz.QuizResultActivity
 import com.shahacademy.app.ui.quiz.QuizSession
@@ -172,6 +176,42 @@ class DeviceScreensTest {
         QuizSession.flagged += setOf(1, 9)
         QuizSession.elapsedMs = 872_000L
     }
+
+    @Test
+    fun changeExamFlow() {
+        AppPrefs.isOnboardingCompleted = true
+        AppPrefs.isLoggedIn = true
+        AppPrefs.isSetupCompleted = true
+        AppPrefs.commissionId = 1
+        AppPrefs.commissionCode = "PPSC"
+        AppPrefs.postId = 102
+        AppPrefs.postTitle = "Sub Inspector"
+        launch(MainActivity::class.java)
+        waitUntil { (it.findViewById<RecyclerView>(R.id.rvPrepare)?.childCount ?: 0) > 0 }
+        Thread.sleep(1500)
+        click(R.id.pillCommission)
+        waitUntil { (sheetView(it)?.findViewById<RecyclerView>(R.id.rvCommissions)?.childCount ?: 0) == 6 }
+        Thread.sleep(900)
+        onMain { sheetView(it)!!.findViewById<RecyclerView>(R.id.rvCommissions).findViewHolderForAdapterPosition(1)!!.itemView.performClick() }
+        Thread.sleep(900)
+        shot("25_change_exam")
+        onMain { sheetView(it)!!.findViewById<View>(R.id.fieldPost).performClick() }
+        Thread.sleep(1200)
+        onMain { sheetView(it)!!.findViewById<RecyclerView>(R.id.rvPosts).findViewHolderForAdapterPosition(0)!!.itemView.performClick() }
+        Thread.sleep(900)
+        shot("26_change_exam_posts")
+        onMain { sheetView(it)!!.findViewById<View>(R.id.btnSavePost).performClick() }
+        Thread.sleep(1200)
+        shot("27_exam_changed")
+        assertTrue(AppPrefs.commissionCode == "KPPSC" && AppPrefs.postTitle == "Assistant")
+    }
+
+    private fun sheetView(activity: Activity): View? =
+        (activity as? FragmentActivity)?.supportFragmentManager?.fragments.orEmpty()
+            .flatMap { it.childFragmentManager.fragments + it }
+            .flatMap { it.childFragmentManager.fragments + it }
+            .filterIsInstance<ChangeExamSheet>().firstOrNull()?.view
+
 
     private fun launch(target: Class<out Activity>, extras: (Intent) -> Intent = { it }) {
         context.startActivity(extras(Intent(context, target)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))

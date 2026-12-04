@@ -7,4 +7,5 @@
     <item name="filter_incorrect" type="id" />
     <item name="filter_skipped" type="id" />
     <item name="filter_flagged" type="id" />
+    <item name="tag_toast_card" type="id" />
 </resources>

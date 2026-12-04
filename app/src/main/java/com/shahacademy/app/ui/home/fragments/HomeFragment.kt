@@ -17,12 +17,15 @@ import com.shahacademy.app.base.BaseFragment
 import com.shahacademy.app.data.model.response.home.HomeResponse
 import com.shahacademy.app.data.viewmodel.HomeViewModel
 import com.shahacademy.app.databinding.FragmentHomeBinding
+import com.shahacademy.app.ui.extensions.EaseOut
+import com.shahacademy.app.ui.extensions.haptic
 import com.shahacademy.app.ui.extensions.setDebouncedClickListener
+import com.shahacademy.app.ui.extensions.showToastCard
+import com.shahacademy.app.ui.home.changeExam.ChangeExamSheet
 import com.shahacademy.app.ui.home.fragments.adapters.BannerAdapter
 import com.shahacademy.app.ui.home.fragments.adapters.PrepareAdapter
 import com.shahacademy.app.ui.home.fragments.adapters.SubjectAdapter
 import com.shahacademy.app.ui.pastpapers.PastPapersActivity
-import com.shahacademy.app.ui.setup.SetupActivity
 import com.shahacademy.app.utils.Resource
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -47,12 +50,16 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             insets
         }
 
-        binding.tvCommission.text = if (prefs.commissionCode.isNotBlank()) {
-            getString(R.string.commission_post, prefs.commissionCode, prefs.postTitle)
-        } else {
-            getString(R.string.app_name)
+        renderExam()
+        binding.pillCommission.setDebouncedClickListener {
+            it.haptic()
+            if (childFragmentManager.findFragmentByTag(ChangeExamSheet.TAG) == null) {
+                ChangeExamSheet().show(childFragmentManager, ChangeExamSheet.TAG)
+            }
         }
-        binding.pillCommission.setDebouncedClickListener { start<SetupActivity>() }
+        childFragmentManager.setFragmentResultListener(ChangeExamSheet.RESULT_KEY, viewLifecycleOwner) { _, result ->
+            onExamChanged(result.getString(ChangeExamSheet.KEY_CODE).orEmpty(), result.getString(ChangeExamSheet.KEY_POST).orEmpty())
+        }
 
         setupBanner()
         binding.rvSubjects.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
@@ -75,6 +82,30 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                 }
             }
         }
+    }
+
+    private fun renderExam() {
+        binding.tvCommission.text = if (prefs.commissionCode.isNotBlank()) {
+            getString(R.string.commission_post, prefs.commissionCode, prefs.postTitle)
+        } else {
+            getString(R.string.app_name)
+        }
+    }
+
+    private fun onExamChanged(code: String, post: String) {
+        val pill = binding.pillCommission
+        pill.animate().cancel()
+        pill.animate().alpha(0f).scaleX(0.94f).scaleY(0.94f).setDuration(140).withEndAction {
+            if (view == null) return@withEndAction
+            renderExam()
+            pill.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(260).setInterpolator(EaseOut).start()
+        }.start()
+        val nav = requireActivity().findViewById<View>(R.id.bottomNavigation)
+        requireActivity().showToastCard(
+            getString(R.string.exam_changed, code, post),
+            getString(R.string.exam_changed_body),
+            bottomOffset = nav?.height ?: 0
+        )
     }
 
     private fun setupBanner() = with(binding.vpBanner) {

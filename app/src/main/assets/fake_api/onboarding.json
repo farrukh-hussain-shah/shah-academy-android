@@ -24,13 +24,13 @@
       "name": "Khyber Pakhtunkhwa Public Service Commission",
       "logo": "ic_logo_kppsc",
       "posts": [
-        { "id": 201, "title": "Provincial Management Service" },
-        { "id": 202, "title": "Assistant Sub Inspector" },
-        { "id": 203, "title": "Lecturer" },
+        { "id": 201, "title": "Assistant" },
+        { "id": 202, "title": "Sub Inspector" },
+        { "id": 203, "title": "Junior Clerk" },
         { "id": 204, "title": "Tehsildar" },
-        { "id": 205, "title": "Naib Tehsildar" },
-        { "id": 206, "title": "Assistant Director" },
-        { "id": 207, "title": "Subject Specialist" }
+        { "id": 205, "title": "Lecturer (English)" },
+        { "id": 206, "title": "Excise & Taxation Inspector" },
+        { "id": 207, "title": "Assistant Director" }
       ]
     },
     {

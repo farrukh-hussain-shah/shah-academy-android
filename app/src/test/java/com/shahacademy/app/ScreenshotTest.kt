@@ -19,6 +19,7 @@ import com.shahacademy.app.ui.onboarding.OnboardingActivity
 import com.shahacademy.app.ui.setup.SetupActivity
 import com.shahacademy.app.ui.pastpapers.PastPapersActivity
 import com.shahacademy.app.ui.pastpapers.PaperDetailActivity
+import com.shahacademy.app.ui.home.changeExam.ChangeExamSheet
 import com.shahacademy.app.ui.quiz.QuizActivity
 import com.shahacademy.app.ui.quiz.QuizResultActivity
 import com.shahacademy.app.ui.quiz.QuizSession
@@ -366,6 +367,65 @@ class ScreenshotTest {
                 assertTrue(it.view<android.widget.TextView>(R.id.tvCounter).text.toString() == "Question 3 of 20")
                 assertTrue(it.view<android.view.View>(R.id.tvStatus).isShown)
                 shot(it, "24_review_skipped")
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h811dp-port-xxhdpi")
+    fun changeExam() {
+        AppPrefs.commissionId = 1
+        AppPrefs.commissionCode = "PPSC"
+        AppPrefs.postId = 102
+        AppPrefs.postTitle = "Sub Inspector"
+        ActivityScenario.launch(MainActivity::class.java).use { s ->
+            val end = System.currentTimeMillis() + 15000
+            var loaded = false
+            while (!loaded && System.currentTimeMillis() < end) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { loaded = it.view<RecyclerView>(R.id.rvPrepare).childCount > 0 }
+            }
+            idle(1500)
+            s.act { deviceInsets(it) }
+            s.act { it.view<android.view.View>(R.id.pillCommission).performClick() }
+            var sheet: ChangeExamSheet? = null
+            val until = System.currentTimeMillis() + 10000
+            while (System.currentTimeMillis() < until) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { a ->
+                    sheet = a.supportFragmentManager.fragments.flatMap { it.childFragmentManager.fragments + it }
+                        .flatMap { it.childFragmentManager.fragments + it }
+                        .filterIsInstance<ChangeExamSheet>().firstOrNull()
+                }
+                val ready = sheet?.view?.findViewById<RecyclerView>(R.id.rvCommissions)?.childCount ?: 0
+                if (ready == 6) break
+            }
+            idle(800)
+            s.act { sheet!!.requireView().findViewById<RecyclerView>(R.id.rvCommissions).findViewHolderForAdapterPosition(1)!!.itemView.performClick() }
+            idle(900)
+            com.github.takahirom.roborazzi.captureScreenRoboImage("build/outputs/roborazzi/25_change_exam.png")
+            s.act {
+                val v = sheet!!.requireView()
+                assertTrue(v.findViewById<android.widget.TextView>(R.id.tvPost).text.toString() == "Select a KPPSC post")
+                assertTrue(!v.findViewById<android.view.View>(R.id.btnSave).isEnabled)
+                v.findViewById<android.view.View>(R.id.fieldPost).performClick()
+            }
+            idle(1200)
+            s.act { sheet!!.requireView().findViewById<RecyclerView>(R.id.rvPosts).findViewHolderForAdapterPosition(0)!!.itemView.performClick() }
+            idle(900)
+            com.github.takahirom.roborazzi.captureScreenRoboImage("build/outputs/roborazzi/26_change_exam_posts.png")
+            s.act {
+                val save = sheet!!.requireView().findViewById<android.widget.TextView>(R.id.btnSavePost)
+                assertTrue(save.text.toString() == "Save · KPPSC Assistant")
+                save.performClick()
+            }
+            idle(1200)
+            assertTrue(AppPrefs.commissionCode == "KPPSC" && AppPrefs.postTitle == "Assistant" && AppPrefs.postId == 201)
+            s.act {
+                assertTrue(it.view<android.widget.TextView>(R.id.tvCommission).text.toString().contains("KPPSC"))
+                shot(it, "27_exam_changed")
             }
         }
     }
