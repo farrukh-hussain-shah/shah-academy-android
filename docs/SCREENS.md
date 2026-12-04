@@ -29,8 +29,8 @@ with a 44 dp status bar. The GitHub Action re-runs this on every push and fails 
 | 20 | Quiz answer checked | 87.9% |
 | 21 | Quiz result | 93.0% |
 | 22 | Review answers | 91.0% |
-| 25 | Change exam | 89.6% |
-| 26 | Change exam, posts | 93.4% |
+| 25 | Change exam | 87.4% |
+| 26 | Change exam, posts (Save moved to bottom on request) | 83.2% |
 | 27 | Exam changed toast | 86.8% |
 
 Most of the remaining red is anti-aliasing on text edges, the fake status bar icons in the design, and a few dp of

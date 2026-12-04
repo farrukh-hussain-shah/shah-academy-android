@@ -117,6 +117,7 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/tvCommissionName"
+                android:minLines="2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_5sdp"
@@ -188,7 +189,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/_13sdp"
-            android:paddingBottom="@dimen/_70sdp"
+            android:paddingBottom="@dimen/_22sdp"
             android:visibility="gone">
 
             <LinearLayout

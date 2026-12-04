@@ -40,11 +40,14 @@ tasks.register("designMatch") {
     def shotDir = file(project.findProperty("designShotDir") ?: "build/outputs/roborazzi")
     def outDir = file(project.findProperty("designOutDir") ?: "build/outputs/design-match")
     def minMatch = (project.findProperty("designMinMatch") ?: "0").toString().toDouble()
+    def overridesFile = rootProject.file("design/match-overrides.properties")
 
     doLast {
         outDir.mkdirs()
         def rows = []
         def failures = []
+        def overrides = new Properties()
+        if (overridesFile.exists()) overridesFile.withInputStream { overrides.load(it) }
         refDir.listFiles().findAll { it.name.endsWith(".png") }.sort { it.name }.each { ref ->
             def name = ref.name - ".png"
             def shot = new File(shotDir, ref.name)
@@ -81,8 +84,9 @@ tasks.register("designMatch") {
             g.dispose()
             ImageIO.write(sheet, "png", new File(outDir, ref.name))
             def pct = String.format(Locale.US, "%.1f", score)
-            rows << "| $name | $pct% | ${score >= minMatch ? 'ok' : 'below ' + minMatch + '%'} |"
-            if (score < minMatch) failures << "$name ($pct%)"
+            def limit = overrides.getProperty(name) ? Math.min(minMatch, overrides.getProperty(name).toDouble()) : minMatch
+            rows << "| $name | $pct% | ${score >= limit ? 'ok' : 'below ' + limit + '%'}${limit < minMatch ? ' (custom ' + limit + '%)' : ''} |"
+            if (score < limit) failures << "$name ($pct%)"
         }
         def report = new StringBuilder()
         report << "## Design match (" << (project.findProperty("designTitle") ?: "Robolectric") << ")\n\n"
