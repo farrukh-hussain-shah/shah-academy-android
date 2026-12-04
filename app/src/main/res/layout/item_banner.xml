@@ -13,8 +13,8 @@
 
         <ImageView
             android:id="@+id/ivArt"
-            android:layout_width="@dimen/_146sdp"
-            android:layout_height="@dimen/_123sdp"
+            android:layout_width="@dimen/_118sdp"
+            android:layout_height="@dimen/_100sdp"
             android:layout_marginTop="@dimen/_3sdp"
             android:layout_marginEnd="@dimen/_6sdp"
             android:importantForAccessibility="no"
@@ -24,36 +24,38 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/tvTitle"
-            android:layout_width="@dimen/_150sdp"
+            android:layout_width="@dimen/_125sdp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_13sdp"
-            android:layout_marginTop="@dimen/_14sdp"
+            android:layout_marginTop="@dimen/_12sdp"
             android:fontFamily="@font/font_bold"
             android:letterSpacing="-0.01"
+            android:includeFontPadding="false"
             android:lineSpacingMultiplier="1.0"
             android:maxLines="2"
             android:textColor="@color/textColor"
-            android:textSize="@dimen/_18ssp"
+            android:textSize="@dimen/_15ssp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/tvBody"
-            android:layout_width="@dimen/_150sdp"
+            android:layout_width="@dimen/_140sdp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_6sdp"
-            android:lineSpacingMultiplier="1.15"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:includeFontPadding="false"
+            android:lineSpacingMultiplier="1.12"
             android:maxLines="2"
             android:textColor="@color/textSecondary"
-            android:textSize="@dimen/_11ssp"
+            android:textSize="@dimen/_10ssp"
             app:layout_constraintStart_toStartOf="@id/tvTitle"
             app:layout_constraintTop_toBottomOf="@id/tvTitle" />
 
         <LinearLayout
             android:id="@+id/btnCta"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/_25sdp"
-            android:layout_marginBottom="@dimen/_15sdp"
+            android:layout_height="@dimen/_22sdp"
+            android:layout_marginBottom="@dimen/_12sdp"
             android:background="@drawable/bg_button_small"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -68,11 +70,11 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/font_semi_bold"
                 android:textColor="@color/white"
-                android:textSize="@dimen/_12ssp" />
+                android:textSize="@dimen/_11ssp" />
 
             <ImageView
-                android:layout_width="@dimen/_12sdp"
-                android:layout_height="@dimen/_12sdp"
+                android:layout_width="@dimen/_11sdp"
+                android:layout_height="@dimen/_11sdp"
                 android:layout_marginStart="@dimen/_6sdp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_arrow_right" />

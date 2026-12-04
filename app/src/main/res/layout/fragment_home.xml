@@ -27,7 +27,7 @@
             <androidx.viewpager2.widget.ViewPager2
                 android:id="@+id/vpBanner"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_136sdp"
+                android:layout_height="@dimen/_118sdp"
                 android:layout_marginTop="@dimen/_10sdp" />
 
             <com.shahacademy.app.ui.views.PagerDots

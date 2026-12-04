@@ -14,12 +14,12 @@
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/_5sdp"
         android:paddingTop="@dimen/_5sdp"
-        android:paddingBottom="@dimen/_13sdp"
+        android:paddingBottom="@dimen/_10sdp"
         android:stateListAnimator="@animator/press_scale">
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_123sdp"
+            android:layout_height="@dimen/_100sdp"
             android:background="@drawable/bg_subject_art"
             android:clipToOutline="true">
 
@@ -33,24 +33,24 @@
                 android:includeFontPadding="false"
                 android:letterSpacing="-0.04"
                 android:textColor="#CFE6DE"
-                android:textSize="@dimen/_52ssp" />
+                android:textSize="@dimen/_42ssp" />
 
             <FrameLayout
-                android:layout_width="@dimen/_107sdp"
+                android:layout_width="@dimen/_88sdp"
                 android:layout_height="match_parent"
-                android:layout_marginStart="@dimen/_27sdp">
+                android:layout_marginStart="@dimen/_22sdp">
 
                 <View
-                    android:layout_width="@dimen/_76sdp"
+                    android:layout_width="@dimen/_62sdp"
                     android:layout_height="match_parent"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="@dimen/_26sdp"
+                    android:layout_marginTop="@dimen/_21sdp"
                     android:background="@drawable/bg_subject_arch" />
 
                 <ImageView
                     android:id="@+id/ivTeacher"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/_115sdp"
+                    android:layout_height="@dimen/_94sdp"
                     android:layout_gravity="bottom|center_horizontal"
                     android:layout_marginBottom="-1dp"
                     android:adjustViewBounds="true"
@@ -63,23 +63,23 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_8sdp"
-            android:layout_marginTop="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_9sdp"
             android:fontFamily="@font/font_semi_bold"
             android:includeFontPadding="false"
             android:lineSpacingMultiplier="1.1"
             android:maxLines="2"
             android:textColor="@color/textColor"
-            android:textSize="@dimen/_13ssp" />
+            android:textSize="@dimen/_12ssp" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/tvTeacher"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_8sdp"
-            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_4sdp"
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/textSecondary"
-            android:textSize="@dimen/_11ssp" />
+            android:textSize="@dimen/_10ssp" />
     </LinearLayout>
 </FrameLayout>
