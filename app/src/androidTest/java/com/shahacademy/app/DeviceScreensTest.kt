@@ -237,7 +237,7 @@ class DeviceScreensTest {
             var ok = false
             instrumentation.runOnMainSync { resumed()?.let { ok = runCatching { check(it) }.getOrDefault(false) } }
             if (ok) return
-            Thread.sleep(100)
+            Thread.sleep(25)
         }
         throw AssertionError("Timed out waiting on ${current()?.javaClass?.simpleName}")
     }
