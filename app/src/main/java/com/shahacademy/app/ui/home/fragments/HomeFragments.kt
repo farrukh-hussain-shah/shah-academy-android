@@ -20,5 +20,4 @@ abstract class TabFragment(@StringRes private val title: Int) :
 }
 
 class CoursesFragment : TabFragment(R.string.nav_courses)
-class PracticeFragment : TabFragment(R.string.nav_practice)
 class ProfileFragment : TabFragment(R.string.nav_profile)

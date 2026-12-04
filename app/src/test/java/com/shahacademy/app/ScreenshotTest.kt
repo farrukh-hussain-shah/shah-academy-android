@@ -429,4 +429,23 @@ class ScreenshotTest {
             }
         }
     }
+
+    @Test
+    fun practice() {
+        AppPrefs.commissionCode = "PPSC"
+        AppPrefs.postTitle = "Sub Inspector"
+        ActivityScenario.launch(MainActivity::class.java).use { s ->
+            idle(1000)
+            s.act { it.view<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.practiceFragment }
+            val end = System.currentTimeMillis() + 10000
+            var shown = false
+            while (!shown && System.currentTimeMillis() < end) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { shown = it.findViewById<android.view.View>(R.id.toolMock)?.isShown == true }
+            }
+            idle(1200)
+            s.act { shot(it, "28_practice") }
+        }
+    }
 }

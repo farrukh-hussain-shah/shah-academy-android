@@ -204,6 +204,10 @@ class DeviceScreensTest {
         Thread.sleep(1200)
         shot("27_exam_changed")
         assertTrue(AppPrefs.commissionCode == "KPPSC" && AppPrefs.postTitle == "Assistant")
+        onMain { it.findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.practiceFragment }
+        waitUntil { it.findViewById<View>(R.id.toolMock)?.isShown == true }
+        Thread.sleep(1500)
+        shot("28_practice")
     }
 
     private fun sheetView(activity: Activity): View? =

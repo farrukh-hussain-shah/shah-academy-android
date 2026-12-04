@@ -141,6 +141,14 @@
     <string name="save_exam">Save · %1$s %2$s</string>
     <string name="exam_changed">Exam changed to %1$s · %2$s</string>
     <string name="exam_changed_body">Lectures, papers and tests are updated.</string>
+    <string name="search">Search</string>
+    <string name="start_practice">Start your practice</string>
+    <string name="start_practice_body">Take practice tests and improve your preparation.</string>
+    <string name="practice_tools">Practice tools</string>
+    <string name="previous_exam_questions">Previous exam questions</string>
+    <string name="mcq_practice">MCQ Practice</string>
+    <string name="topic_wise_questions">Topic-wise questions</string>
+    <string name="timed_exam_simulation">Timed exam simulation</string>
     <string name="nothing_here">Nothing here</string>
     <string name="premium">Premium</string>
     <string name="your_subjects">Your Subjects</string>

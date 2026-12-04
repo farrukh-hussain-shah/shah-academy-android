@@ -1,9 +1,7 @@
 package com.shahacademy.app.ui.home.changeExam
 
-import android.animation.ValueAnimator
 import android.os.Bundle
 import android.view.View
-import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
@@ -39,7 +37,6 @@ class ChangeExamSheet : BaseBottomSheetDialogFragment<BottomChangeExamBinding>(
     private val commissionAdapter = ExamCommissionAdapter()
     private val postAdapter = ExamPostAdapter()
     private var commissions: List<Commission> = emptyList()
-    private var heightAnimator: ValueAnimator? = null
 
     private val commission: Commission? get() = commissions.firstOrNull { it.id == viewModel.commissionId }
     private val post: Post? get() = commission?.posts?.firstOrNull { it.id == viewModel.postId }
@@ -192,44 +189,9 @@ class ChangeExamSheet : BaseBottomSheetDialogFragment<BottomChangeExamBinding>(
             renderExamPage()
         }
 
-        val outgoing = if (show) binding.pageExam else binding.pagePosts
-        val incoming = if (show) binding.pagePosts else binding.pageExam
-        val pages = binding.pages
-        val from = pages.height
-        val shift = pages.width * 0.18f * if (show) 1 else -1
-
-        if (show) {
-            incoming.updateLayoutParams { height = postsPageHeight() }
-        } else {
-            incoming.updateLayoutParams { height = ViewGroup.LayoutParams.WRAP_CONTENT }
-        }
-        incoming.measure(
-            View.MeasureSpec.makeMeasureSpec(pages.width, View.MeasureSpec.EXACTLY),
-            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-        )
-        val to = if (show) postsPageHeight() else incoming.measuredHeight
-
-        outgoing.animate().cancel()
-        incoming.animate().cancel()
-        outgoing.animate().alpha(0f).translationX(-shift).setDuration(160).withEndAction {
-            outgoing.isVisible = false
-            outgoing.alpha = 1f
-            outgoing.translationX = 0f
-        }.start()
-        incoming.alpha = 0f
-        incoming.translationX = shift
-        incoming.isVisible = true
-        incoming.animate().alpha(1f).translationX(0f).setStartDelay(90).setDuration(300).setInterpolator(EaseOut).start()
-
-        heightAnimator?.cancel()
-        pages.updateLayoutParams { height = from }
-        heightAnimator = ValueAnimator.ofInt(from, to).apply {
-            duration = 340
-            interpolator = EaseOut
-            addUpdateListener { pages.updateLayoutParams { height = it.animatedValue as Int } }
-            doOnEndCompat { pages.updateLayoutParams { height = ViewGroup.LayoutParams.WRAP_CONTENT } }
-            start()
-        }
+        binding.pagePosts.updateLayoutParams { height = postsPageHeight() }
+        binding.pageExam.isVisible = !show
+        binding.pagePosts.isVisible = show
     }
 
     private fun postsPageHeight(): Int {
@@ -249,24 +211,6 @@ class ChangeExamSheet : BaseBottomSheetDialogFragment<BottomChangeExamBinding>(
         prefs.postTitle = p.title
         setFragmentResult(RESULT_KEY, bundleOf(KEY_CODE to c.code, KEY_POST to p.title))
         dismiss()
-    }
-
-    override fun onDestroyView() {
-        heightAnimator?.cancel()
-        super.onDestroyView()
-    }
-
-    private fun ValueAnimator.doOnEndCompat(block: () -> Unit) {
-        addListener(object : android.animation.AnimatorListenerAdapter() {
-            private var cancelled = false
-            override fun onAnimationCancel(animation: android.animation.Animator) {
-                cancelled = true
-            }
-
-            override fun onAnimationEnd(animation: android.animation.Animator) {
-                if (!cancelled) block()
-            }
-        })
     }
 
     companion object {
