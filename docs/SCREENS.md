@@ -21,7 +21,7 @@ with a 44 dp status bar. The GitHub Action re-runs this on every push and fails 
 | 11 | Step 1, Commission | 87.2% |
 | 12 | Step 2, Posts | 91.9% |
 | 13 | Step 3, How did you hear | 90.7% |
-| 14 | Home | 89.1% |
+| 14 | Home | 88.2% |
 | 16 | Past Papers | 90.8% |
 | 17 | Paper detail | 91.0% |
 | 18 | Quiz question | 92.7% |
@@ -33,7 +33,7 @@ with a 44 dp status bar. The GitHub Action re-runs this on every push and fails 
 | 26 | Change exam, posts (Save moved to bottom on request) | 83.2% |
 | 27 | Exam changed toast | 86.8% |
 | 28 | Practice | 93.9% |
-| 29 | Courses (header added, pill removed on request) | 80.7% |
+| 29 | Courses (header added, pill removed, 3 dummy teachers on request) | 76.2% |
 
 Most of the remaining red is anti-aliasing on text edges, the fake status bar icons in the design, and a few dp of
 size difference because `sdp`/`ssp` scale in 30 dp steps.
