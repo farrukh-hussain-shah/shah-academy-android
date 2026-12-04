@@ -1,9 +1,6 @@
 package com.shahacademy.app.ui.profile
 
 import android.app.Activity
-import android.app.DatePickerDialog
-import android.graphics.Bitmap
-import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.util.Patterns
@@ -27,10 +24,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.bumptech.glide.Glide
-import com.canhub.cropper.CropImageContract
-import com.canhub.cropper.CropImageContractOptions
-import com.canhub.cropper.CropImageOptions
-import com.canhub.cropper.CropImageView
+import com.google.android.material.datepicker.CalendarConstraints
+import com.google.android.material.datepicker.DateValidatorPointBackward
+import com.google.android.material.datepicker.MaterialDatePicker
 import com.shahacademy.app.R
 import com.shahacademy.app.base.BaseActivity
 import com.shahacademy.app.data.model.request.UpdateProfileRequest
@@ -49,11 +45,10 @@ import com.shahacademy.app.ui.extensions.setLoading
 import com.shahacademy.app.ui.generalSheets.BottomOptions
 import com.shahacademy.app.utils.Resource
 import com.shahacademy.app.utils.collectResource
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.io.File
-import java.util.Calendar
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
 
 class EditProfileActivity : BaseActivity<ActivityEditProfileBinding>(ActivityEditProfileBinding::inflate) {
 
@@ -66,12 +61,14 @@ class EditProfileActivity : BaseActivity<ActivityEditProfileBinding>(ActivityEdi
     private var saving = false
 
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) cropPhoto.launch(CropImageContractOptions(uri, cropOptions()))
+        if (uri != null) cropPhoto.launch(uri)
     }
 
-    private val cropPhoto = registerForActivityResult(CropImageContract()) { result ->
-        val uri = result.uriContent
-        if (result.isSuccessful && uri != null) onPhotoPicked(uri)
+    private val cropPhoto = registerForActivityResult(CropPhotoActivity.Contract()) { uri ->
+        if (uri != null) {
+            viewModel.draft?.avatarUrl = uri.toString()
+            renderAvatar()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -252,18 +249,30 @@ class EditProfileActivity : BaseActivity<ActivityEditProfileBinding>(ActivityEdi
 
     private fun pickDate() {
         val draft = viewModel.draft ?: return
-        val parts = draft.dateOfBirth.split("-").mapNotNull { it.toIntOrNull() }
-        val cal = Calendar.getInstance()
-        val year = parts.getOrNull(0) ?: (cal.get(Calendar.YEAR) - 20)
-        val month = (parts.getOrNull(1) ?: 1) - 1
-        val day = parts.getOrNull(2) ?: 1
-        DatePickerDialog(this, R.style.ShahDatePicker, { _, y, m, d ->
-            draft.dateOfBirth = String.format(java.util.Locale.US, "%04d-%02d-%02d", y, m + 1, d)
+        if (supportFragmentManager.findFragmentByTag(DATE_TAG) != null) return
+        val today = MaterialDatePicker.todayInUtcMilliseconds()
+        val current = runCatching { LocalDate.parse(draft.dateOfBirth) }.getOrNull()
+            ?.atStartOfDay(ZoneOffset.UTC)?.toInstant()?.toEpochMilli()
+        val constraints = CalendarConstraints.Builder()
+            .setEnd(today)
+            .setOpenAt(current ?: today)
+            .setValidator(DateValidatorPointBackward.now())
+            .build()
+        val picker = MaterialDatePicker.Builder.datePicker()
+            .setTitleText(R.string.date_of_birth)
+            .setTheme(R.style.ShahDatePicker)
+            .setCalendarConstraints(constraints)
+            .setSelection(current ?: today)
+            .setInputMode(MaterialDatePicker.INPUT_MODE_CALENDAR)
+            .build()
+        picker.addOnPositiveButtonClickListener { millis ->
+            val date = Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate()
+            if (date.isAfter(LocalDate.now())) return@addOnPositiveButtonClickListener
+            draft.dateOfBirth = date.toString()
+            binding.root.haptic(Haptic.TICK)
             renderSelects()
-        }, year, month, day).apply {
-            datePicker.maxDate = System.currentTimeMillis()
-            show()
         }
+        picker.show(supportFragmentManager, DATE_TAG)
     }
 
     private fun openCity() {
@@ -310,46 +319,6 @@ class EditProfileActivity : BaseActivity<ActivityEditProfileBinding>(ActivityEdi
         }
     }
 
-    private fun cropOptions() = CropImageOptions(
-        imageSourceIncludeCamera = false,
-        imageSourceIncludeGallery = true,
-        cropShape = CropImageView.CropShape.OVAL,
-        guidelines = CropImageView.Guidelines.ON_TOUCH,
-        fixAspectRatio = true,
-        aspectRatioX = 1,
-        aspectRatioY = 1,
-        outputCompressFormat = Bitmap.CompressFormat.JPEG,
-        outputCompressQuality = 95,
-        outputRequestWidth = AVATAR_SIZE,
-        outputRequestHeight = AVATAR_SIZE,
-        outputRequestSizeOptions = CropImageView.RequestSizeOptions.RESIZE_INSIDE,
-        activityTitle = getString(R.string.change_photo),
-        toolbarColor = ContextCompat.getColor(this, R.color.primary),
-        toolbarTitleColor = Color.WHITE,
-        toolbarBackButtonColor = Color.WHITE,
-        activityMenuIconColor = Color.WHITE,
-        activityMenuTextColor = Color.WHITE,
-        cropMenuCropButtonTitle = getString(R.string.done),
-        borderLineColor = Color.WHITE,
-        borderCornerColor = Color.WHITE,
-        backgroundColor = 0x99000000.toInt()
-    )
-
-    private fun onPhotoPicked(uri: Uri) {
-        lifecycleScope.launch {
-            val saved = withContext(Dispatchers.IO) {
-                runCatching {
-                    val file = File(filesDir, "avatar_${System.currentTimeMillis()}.jpg")
-                    contentResolver.openInputStream(uri)?.use { input -> file.outputStream().use { input.copyTo(it) } }
-                    filesDir.listFiles { f -> f.name.startsWith("avatar_") && f != file }?.forEach { it.delete() }
-                    Uri.fromFile(file).toString()
-                }.getOrNull()
-            } ?: return@launch
-            viewModel.draft?.avatarUrl = saved
-            renderAvatar()
-        }
-    }
-
     private fun save() {
         if (saving) return
         val draft = viewModel.draft ?: return
@@ -386,6 +355,7 @@ class EditProfileActivity : BaseActivity<ActivityEditProfileBinding>(ActivityEdi
                 saving = false
                 binding.btnSave.setLoading(false)
                 binding.root.haptic(Haptic.SUCCESS)
+                clearOldAvatars(draft.avatarUrl)
                 setResult(Activity.RESULT_OK)
                 finish()
             },
@@ -397,12 +367,16 @@ class EditProfileActivity : BaseActivity<ActivityEditProfileBinding>(ActivityEdi
         )
     }
 
+    private fun clearOldAvatars(current: String?) {
+        filesDir.listFiles { f -> f.name.startsWith("avatar_") && Uri.fromFile(f).toString() != current }?.forEach { it.delete() }
+    }
+
     companion object {
+        private const val DATE_TAG = "dob_picker"
         private const val KEY_CITY = "profile_city"
         private const val KEY_YEAR = "profile_year"
         private const val KEY_COMMISSION = "profile_commission"
         private const val KEY_POST = "profile_post"
-        private const val AVATAR_SIZE = 720
 
         fun initialsOf(name: String?): String =
             name.orEmpty().trim().split(" ").filter { it.isNotBlank() }.take(2).joinToString("") { it.first().uppercase() }

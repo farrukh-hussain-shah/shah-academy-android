@@ -538,4 +538,40 @@ class ScreenshotTest {
             assertTrue(AppPrefs.city == "Lahore" && AppPrefs.targetExamYear == 2027)
         }
     }
+
+    @Test
+    fun cropPhoto() {
+        val ctx = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        val source = android.net.Uri.parse("android.resource://${ctx.packageName}/${R.drawable.img_teacher_saad}")
+        val intent = com.shahacademy.app.ui.profile.CropPhotoActivity.Contract().createIntent(ctx, source)
+        ActivityScenario.launch<com.shahacademy.app.ui.profile.CropPhotoActivity>(intent).use { s ->
+            idle(1500)
+            s.act {
+                assertTrue(it.findViewById<android.view.View>(R.id.btnDone).isShown)
+                shot(it, "32_crop_photo")
+            }
+        }
+    }
+
+    @Test
+    fun dobPicker() {
+        ActivityScenario.launch(com.shahacademy.app.ui.profile.EditProfileActivity::class.java).use { s ->
+            val end = System.currentTimeMillis() + 10000
+            var ready = false
+            while (!ready && System.currentTimeMillis() < end) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { ready = it.findViewById<android.widget.TextView>(R.id.tvDob)?.text?.toString() == "14 / 03 / 2001" }
+            }
+            assertTrue(ready)
+            idle(800)
+            s.act { it.findViewById<android.view.View>(R.id.fieldDob).performClick() }
+            idle(1200)
+            s.act {
+                val picker = (it as androidx.fragment.app.FragmentActivity).supportFragmentManager.findFragmentByTag("dob_picker")
+                assertTrue(picker is com.google.android.material.datepicker.MaterialDatePicker<*>)
+            }
+            com.github.takahirom.roborazzi.captureScreenRoboImage("build/outputs/roborazzi/33_dob_picker.png")
+        }
+    }
 }

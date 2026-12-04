@@ -69,6 +69,9 @@
             android:name=".ui.quiz.ReviewQuestionActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.profile.CropPhotoActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.profile.EditProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
