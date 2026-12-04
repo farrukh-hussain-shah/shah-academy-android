@@ -33,7 +33,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
         }
         navController.addOnDestinationChangedListener { _, dest, _ ->
             binding.bottomNavigation.menu.findItem(dest.id)?.isChecked = true
-            setStatusBarLight(dest.id != R.id.homeFragment)
+            setStatusBarLight(dest.id != R.id.homeFragment && dest.id != R.id.profileFragment)
         }
     }
 }

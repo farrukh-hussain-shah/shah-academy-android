@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/field"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_42sdp"
+    android:background="@drawable/bg_profile_field"
+    android:foreground="?attr/selectableItemBackground"
+    android:clipToOutline="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/_14sdp"
+    android:paddingEnd="@dimen/_13sdp">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/tvValue"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:fontFamily="@font/font_regular"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/textColor"
+        android:textSize="@dimen/_14ssp" />
+
+    <ImageView
+        android:layout_width="@dimen/_17sdp"
+        android:layout_height="@dimen/_17sdp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_field_chevron" />
+</LinearLayout>

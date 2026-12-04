@@ -1,5 +1,6 @@
 package com.shahacademy.app.data.repository
 
+import com.shahacademy.app.data.model.request.UpdateProfileRequest
 import com.shahacademy.app.data.model.request.GoogleSignInRequest
 import com.shahacademy.app.data.model.request.SendOtpRequest
 import com.shahacademy.app.data.model.request.VerifyOtpRequest
@@ -20,6 +21,10 @@ class Repository(private val api: ApiService = NetworkModule.api) {
     fun getHome() = call { api.getHome() }
 
     fun getLectures() = call { api.getLectures() }
+
+    fun getProfile() = call { api.getProfile() }
+
+    fun updateProfile(body: UpdateProfileRequest) = call { api.updateProfile(body) }
 
     fun getPastPapers(postId: Int) = call { api.getPastPapers(postId) }
 

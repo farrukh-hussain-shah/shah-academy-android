@@ -476,4 +476,66 @@ class ScreenshotTest {
             s.act { shot(it, "29_courses") }
         }
     }
+
+    @Test
+    fun profile() {
+        AppPrefs.commissionId = 1
+        AppPrefs.commissionCode = "PPSC"
+        AppPrefs.postId = 102
+        AppPrefs.postTitle = "Sub Inspector"
+        ActivityScenario.launch(MainActivity::class.java).use { s ->
+            idle(1000)
+            s.act { it.view<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.profileFragment }
+            val end = System.currentTimeMillis() + 10000
+            var ready = false
+            while (!ready && System.currentTimeMillis() < end) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { ready = it.findViewById<android.widget.TextView>(R.id.tvName)?.text?.toString() == "Ali Khan" }
+            }
+            assertTrue(ready)
+            idle(800)
+            s.act {
+                assertTrue(it.findViewById<android.widget.TextView>(R.id.tvInitials).text.toString() == "AK")
+                shot(it, "30_profile")
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w375dp-h1288dp-port-xxhdpi")
+    fun editProfile() {
+        AppPrefs.commissionId = 1
+        AppPrefs.commissionCode = "PPSC"
+        AppPrefs.postId = 102
+        AppPrefs.postTitle = "Sub Inspector"
+        ActivityScenario.launch(com.shahacademy.app.ui.profile.EditProfileActivity::class.java).use { s ->
+            val end = System.currentTimeMillis() + 10000
+            var ready = false
+            while (!ready && System.currentTimeMillis() < end) {
+                Thread.sleep(40)
+                idle(40)
+                s.act {
+                    ready = it.findViewById<android.widget.TextView>(R.id.etName)?.text?.toString() == "Ali Khan" &&
+                        it.findViewById<android.view.View>(R.id.selectPost)?.findViewById<android.widget.TextView>(R.id.tvValue)?.text?.toString() == "Sub Inspector"
+                }
+            }
+            assertTrue(ready)
+            idle(800)
+            s.act { shot(it, "31_edit_profile") }
+            s.act {
+                it.findViewById<android.widget.EditText>(R.id.etName).setText("Sara Ahmed")
+                it.findViewById<android.view.View>(R.id.btnSave).performClick()
+            }
+            val until = System.currentTimeMillis() + 5000
+            var finished = false
+            while (!finished && System.currentTimeMillis() < until) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { finished = it.isFinishing }
+            }
+            assertTrue(finished && AppPrefs.userName == "Sara Ahmed")
+            assertTrue(AppPrefs.city == "Lahore" && AppPrefs.targetExamYear == 2027)
+        }
+    }
 }

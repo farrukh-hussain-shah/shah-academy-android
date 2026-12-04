@@ -68,6 +68,10 @@
         <activity
             android:name=".ui.quiz.ReviewQuestionActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.profile.EditProfileActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

@@ -1,0 +1,21 @@
+{
+  "id": 1,
+  "name": "Ali Khan",
+  "email": "ali.khan@email.com",
+  "phone": "+92 300 1234567",
+  "avatarUrl": null,
+  "gender": "Male",
+  "dateOfBirth": "2001-03-14",
+  "city": "Lahore",
+  "commissionId": 1,
+  "commissionCode": "PPSC",
+  "postId": 102,
+  "postTitle": "Sub Inspector",
+  "targetExamYear": 2027,
+  "isPremium": false,
+  "options": {
+    "genders": ["Male", "Female", "Other"],
+    "cities": ["Lahore", "Karachi", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar", "Quetta", "Hyderabad", "Sialkot", "Gujranwala", "Bahawalpur", "Abbottabad", "Muzaffarabad", "Gilgit"],
+    "targetExamYears": [2026, 2027, 2028, 2029]
+  }
+}

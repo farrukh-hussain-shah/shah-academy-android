@@ -212,6 +212,14 @@ class DeviceScreensTest {
         waitUntil { (it.findViewById<RecyclerView>(R.id.rvLectures)?.childCount ?: 0) > 1 }
         Thread.sleep(1200)
         shot("29_courses")
+        onMain { it.findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.profileFragment }
+        waitUntil { it.findViewById<View>(R.id.menuLogout)?.isShown == true }
+        Thread.sleep(1200)
+        shot("30_profile")
+        onMain { it.findViewById<View>(R.id.menuView).performClick() }
+        waitUntil { it is com.shahacademy.app.ui.profile.EditProfileActivity && it.findViewById<android.widget.TextView>(R.id.etName)?.text?.isNotEmpty() == true }
+        Thread.sleep(1500)
+        shot("31_edit_profile")
     }
 
     private fun sheetView(activity: Activity): View? =

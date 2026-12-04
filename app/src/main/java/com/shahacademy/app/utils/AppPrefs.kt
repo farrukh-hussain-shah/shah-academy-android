@@ -27,6 +27,11 @@ object AppPrefs {
     var postId by int(0)
     var postTitle by string("")
     var referralSource by string("")
+    var gender by string("")
+    var dateOfBirth by string("")
+    var city by string("")
+    var targetExamYear by int(0)
+    var avatarUri by string("")
 
     val currentLanguageCode: String
         get() = if (ready) languageCode else "en"
