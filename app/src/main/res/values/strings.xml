@@ -148,6 +148,8 @@
     <string name="mcq_practice">MCQ Practice</string>
     <string name="topic_wise_questions">Topic-wise questions</string>
     <string name="timed_exam_simulation">Timed exam simulation</string>
+    <string name="video_lectures_title">Video Lectures</string>
+    <string name="video_lectures_body">Learn each subject with structured lessons</string>
     <string name="nothing_here">Nothing here</string>
     <string name="premium">Premium</string>
     <string name="your_subjects">Your Subjects</string>

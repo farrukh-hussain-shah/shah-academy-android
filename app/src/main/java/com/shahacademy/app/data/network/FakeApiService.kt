@@ -9,6 +9,7 @@ import com.shahacademy.app.data.model.response.auth.AuthResponse
 import com.shahacademy.app.data.model.response.auth.SendOtpResponse
 import com.shahacademy.app.data.model.response.onboarding.OnboardingDataResponse
 import com.shahacademy.app.data.model.response.home.HomeResponse
+import com.shahacademy.app.data.model.response.lectures.LecturesResponse
 import com.shahacademy.app.data.model.response.pastpapers.PastPapersResponse
 import com.shahacademy.app.data.model.response.pastpapers.PaperDetailResponse
 import com.shahacademy.app.data.model.response.quiz.McqTestResponse
@@ -25,6 +26,11 @@ class FakeApiService(
     override suspend fun getOnboardingData(): Response<OnboardingDataResponse> {
         val json = context.assets.open("fake_api/onboarding.json").bufferedReader().use { it.readText() }
         return Response.success(gson.fromJson(json, OnboardingDataResponse::class.java))
+    }
+
+    override suspend fun getLectures(): Response<LecturesResponse> {
+        val json = context.assets.open("fake_api/lectures.json").bufferedReader().use { it.readText() }
+        return Response.success(gson.fromJson(json, LecturesResponse::class.java))
     }
 
     override suspend fun getHome(): Response<HomeResponse> {

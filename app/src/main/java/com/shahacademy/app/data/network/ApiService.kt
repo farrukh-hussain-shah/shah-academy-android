@@ -7,6 +7,7 @@ import com.shahacademy.app.data.model.response.auth.AuthResponse
 import com.shahacademy.app.data.model.response.auth.SendOtpResponse
 import com.shahacademy.app.data.model.response.onboarding.OnboardingDataResponse
 import com.shahacademy.app.data.model.response.home.HomeResponse
+import com.shahacademy.app.data.model.response.lectures.LecturesResponse
 import com.shahacademy.app.data.model.response.pastpapers.PastPapersResponse
 import com.shahacademy.app.data.model.response.pastpapers.PaperDetailResponse
 import com.shahacademy.app.data.model.response.quiz.McqTestResponse
@@ -24,6 +25,9 @@ interface ApiService {
 
     @GET("home")
     suspend fun getHome(): Response<HomeResponse>
+
+    @GET("lectures")
+    suspend fun getLectures(): Response<LecturesResponse>
 
     @GET("past-papers")
     suspend fun getPastPapers(@Query("postId") postId: Int): Response<PastPapersResponse>

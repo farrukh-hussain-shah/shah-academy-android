@@ -208,6 +208,10 @@ class DeviceScreensTest {
         waitUntil { it.findViewById<View>(R.id.toolMock)?.isShown == true }
         Thread.sleep(1500)
         shot("28_practice")
+        onMain { it.findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.coursesFragment }
+        waitUntil { (it.findViewById<RecyclerView>(R.id.rvLectures)?.childCount ?: 0) > 1 }
+        Thread.sleep(1200)
+        shot("29_courses")
     }
 
     private fun sheetView(activity: Activity): View? =

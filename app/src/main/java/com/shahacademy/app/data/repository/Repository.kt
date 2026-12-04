@@ -19,6 +19,8 @@ class Repository(private val api: ApiService = NetworkModule.api) {
 
     fun getHome() = call { api.getHome() }
 
+    fun getLectures() = call { api.getLectures() }
+
     fun getPastPapers(postId: Int) = call { api.getPastPapers(postId) }
 
     fun getPaperDetail(paperId: Int) = call { api.getPaperDetail(paperId) }

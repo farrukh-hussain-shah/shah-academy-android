@@ -155,9 +155,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
     private fun isViewResumed() = viewLifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 
-    override fun onCreateAnimation(transit: Int, enter: Boolean, nextAnim: Int): android.view.animation.Animation? =
-        if (nextAnim == 0) null else com.shahacademy.app.ui.home.TabTransition.create(requireContext(), enter)
-
     override fun onDestroyView() {
         autoScroll?.cancel()
         bound = false

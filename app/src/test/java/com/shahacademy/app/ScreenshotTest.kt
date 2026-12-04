@@ -457,4 +457,23 @@ class ScreenshotTest {
             assertTrue(dots == 4)
         }
     }
+
+    @Test
+    @Config(qualifiers = "w375dp-h1210dp-port-xxhdpi")
+    fun courses() {
+        ActivityScenario.launch(MainActivity::class.java).use { s ->
+            idle(1000)
+            s.act { it.view<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.coursesFragment }
+            val end = System.currentTimeMillis() + 10000
+            var count = 0
+            while (count < 7 && System.currentTimeMillis() < end) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { count = it.findViewById<RecyclerView>(R.id.rvLectures)?.childCount ?: 0 }
+            }
+            assertTrue(count == 7)
+            idle(800)
+            s.act { shot(it, "29_courses") }
+        }
+    }
 }

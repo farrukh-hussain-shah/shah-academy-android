@@ -48,9 +48,6 @@ class PracticeFragment : BaseFragment<FragmentPracticeBinding>(FragmentPracticeB
         }
     }
 
-    override fun onCreateAnimation(transit: Int, enter: Boolean, nextAnim: Int): android.view.animation.Animation? =
-        if (nextAnim == 0) null else com.shahacademy.app.ui.home.TabTransition.create(requireContext(), enter)
-
     private fun comingSoon() = Toast.makeText(requireContext(), R.string.coming_soon, Toast.LENGTH_SHORT).show()
 
     companion object {
