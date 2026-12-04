@@ -3,18 +3,18 @@
     <item>
         <shape>
             <solid android:color="@color/primary" />
-            <corners android:topLeftRadius="@dimen/_30sdp" android:topRightRadius="@dimen/_30sdp" />
+            <corners android:topLeftRadius="@dimen/_31sdp" android:topRightRadius="@dimen/_31sdp" />
         </shape>
     </item>
-    <item android:bottom="3dp" android:left="3dp" android:right="3dp" android:top="3dp">
+    <item
+        android:bottom="-8dp"
+        android:left="@dimen/_4sdp"
+        android:right="@dimen/_4sdp"
+        android:top="@dimen/_4sdp">
         <shape>
             <solid android:color="@android:color/transparent" />
-            <stroke android:width="1dp" android:color="#4DFFFFFF" />
-            <corners
-                android:bottomLeftRadius="2dp"
-                android:bottomRightRadius="2dp"
-                android:topLeftRadius="@dimen/_28sdp"
-                android:topRightRadius="@dimen/_28sdp" />
+            <stroke android:width="1dp" android:color="#38FFFFFF" />
+            <corners android:topLeftRadius="@dimen/_27sdp" android:topRightRadius="@dimen/_27sdp" />
         </shape>
     </item>
 </layer-list>
