@@ -17,6 +17,9 @@ abstract class TabFragment(@StringRes private val title: Int) :
         binding.tvTitle.enterUp()
         binding.tvBody.enterUp(delay = 80)
     }
+
+    override fun onCreateAnimation(transit: Int, enter: Boolean, nextAnim: Int): android.view.animation.Animation? =
+        if (nextAnim == 0) null else com.shahacademy.app.ui.home.TabTransition.create(requireContext(), enter)
 }
 
 class CoursesFragment : TabFragment(R.string.nav_courses)

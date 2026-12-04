@@ -446,6 +446,15 @@ class ScreenshotTest {
             }
             idle(1200)
             s.act { shot(it, "28_practice") }
+            s.act { it.view<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.homeFragment }
+            var dots = 0
+            val back = System.currentTimeMillis() + 10000
+            while (dots == 0 && System.currentTimeMillis() < back) {
+                Thread.sleep(40)
+                idle(40)
+                s.act { dots = it.findViewById<android.view.ViewGroup>(R.id.dots)?.takeIf { v -> v.isShown }?.childCount ?: 0 }
+            }
+            assertTrue(dots == 4)
         }
     }
 }

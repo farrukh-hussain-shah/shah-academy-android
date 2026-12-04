@@ -134,6 +134,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         val banners = data.banners.orEmpty().sortedBy { it.position }
         bannerAdapter.setItems(banners)
         binding.dots.setCount(banners.size)
+        binding.dots.select(binding.vpBanner.currentItem)
         subjectAdapter.setItems(data.subjects.orEmpty().sortedBy { it.position })
         prepareAdapter.setItems(data.prepare.orEmpty().sortedBy { it.position })
         restartAutoScroll()
@@ -154,8 +155,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
     private fun isViewResumed() = viewLifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 
+    override fun onCreateAnimation(transit: Int, enter: Boolean, nextAnim: Int): android.view.animation.Animation? =
+        if (nextAnim == 0) null else com.shahacademy.app.ui.home.TabTransition.create(requireContext(), enter)
+
     override fun onDestroyView() {
         autoScroll?.cancel()
+        bound = false
         super.onDestroyView()
     }
 
