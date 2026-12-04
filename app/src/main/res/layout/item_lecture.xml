@@ -38,7 +38,8 @@
             <FrameLayout
                 android:layout_width="@dimen/_88sdp"
                 android:layout_height="match_parent"
-                android:layout_marginStart="@dimen/_22sdp">
+                android:layout_gravity="end"
+                android:layout_marginEnd="@dimen/_2sdp">
 
                 <View
                     android:layout_width="@dimen/_62sdp"
