@@ -20,7 +20,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="@dimen/_14sdp"
-            android:paddingTop="@dimen/_9sdp"
+            android:paddingTop="@dimen/_17sdp"
             android:paddingEnd="@dimen/_14sdp"
             android:paddingBottom="@dimen/_64sdp">
 
@@ -87,7 +87,7 @@
             android:layout_height="@dimen/_74sdp"
             android:layout_marginHorizontal="@dimen/_14sdp"
             android:layout_marginTop="@dimen/_minus46sdp"
-            android:background="@drawable/bg_profile_card"
+            android:background="@drawable/bg_premium_card"
             android:elevation="3dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"

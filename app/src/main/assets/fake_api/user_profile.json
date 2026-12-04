@@ -15,7 +15,7 @@
   "isPremium": false,
   "options": {
     "genders": ["Male", "Female", "Other"],
-    "cities": ["Lahore", "Karachi", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar", "Quetta", "Hyderabad", "Sialkot", "Gujranwala", "Bahawalpur", "Abbottabad", "Muzaffarabad", "Gilgit"],
+    "cities": ["Abbottabad", "Attock", "Badin", "Bahawalnagar", "Bahawalpur", "Bannu", "Bhakkar", "Burewala", "Chakwal", "Chaman", "Charsadda", "Chiniot", "Dadu", "Dera Ghazi Khan", "Dera Ismail Khan", "Faisalabad", "Ghotki", "Gilgit", "Gojra", "Gujranwala", "Gujrat", "Gwadar", "Hafizabad", "Haripur", "Hub", "Hyderabad", "Islamabad", "Jacobabad", "Jhang", "Jhelum", "Kamoke", "Karachi", "Kasur", "Khairpur", "Khanewal", "Khuzdar", "Kohat", "Kotli", "Lahore", "Larkana", "Layyah", "Lodhran", "Mandi Bahauddin", "Mansehra", "Mardan", "Mianwali", "Mirpur", "Mirpur Khas", "Multan", "Muzaffarabad", "Muzaffargarh", "Nawabshah", "Nowshera", "Okara", "Pakpattan", "Peshawar", "Quetta", "Rahim Yar Khan", "Rawalpindi", "Sadiqabad", "Sahiwal", "Sargodha", "Sheikhupura", "Shikarpur", "Sialkot", "Skardu", "Sukkur", "Swabi", "Swat", "Tando Adam", "Tando Allahyar", "Taxila", "Thatta", "Toba Tek Singh", "Turbat", "Vehari", "Wah Cantt", "Zhob"],
     "targetExamYears": [2026, 2027, 2028, 2029]
   }
 }

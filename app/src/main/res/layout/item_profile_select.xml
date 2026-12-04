@@ -21,7 +21,7 @@
         android:includeFontPadding="false"
         android:maxLines="1"
         android:textColor="@color/textColor"
-        android:textSize="@dimen/_14ssp" />
+        android:textSize="@dimen/_13ssp" />
 
     <ImageView
         android:layout_width="@dimen/_17sdp"

@@ -34,8 +34,8 @@ with a 44 dp status bar. The GitHub Action re-runs this on every push and fails 
 | 27 | Exam changed toast | 82.3% |
 | 28 | Practice | 93.9% |
 | 29 | Courses (header, no pill, 3 dummy teachers, smaller cards on request) | 70.6% |
-| 30 | Profile | 94.8% |
-| 31 | My Profile | 94.7% |
+| 30 | Profile (more top space on request) | 91.2% |
+| 31 | My Profile (more top space on request) | 92.2% |
 
 Most of the remaining red is anti-aliasing on text edges, the fake status bar icons in the design, and a few dp of
 size difference because `sdp`/`ssp` scale in 30 dp steps.

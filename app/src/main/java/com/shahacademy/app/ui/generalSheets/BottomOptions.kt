@@ -38,11 +38,10 @@ class BottomOptions : BaseBottomSheetDialogFragment<BottomOptionsBinding>(
         adapter.selected = args.getInt(ARG_SELECTED, -1)
         adapter.setItems(options)
         val maxHeight = (resources.displayMetrics.heightPixels * 0.6f).toInt()
-        binding.rvOptions.post {
-            if (isViewAlive() && binding.rvOptions.height > maxHeight) {
-                binding.rvOptions.updateLayoutParams<ViewGroup.LayoutParams> { height = maxHeight }
-                binding.rvOptions.scrollToPosition(adapter.selected.coerceAtLeast(0))
-            }
+        val rowHeight = resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._44sdp) + resources.displayMetrics.density.toInt().coerceAtLeast(1)
+        if (options.size * rowHeight > maxHeight) {
+            binding.rvOptions.updateLayoutParams<ViewGroup.LayoutParams> { height = maxHeight }
+            binding.rvOptions.scrollToPosition(adapter.selected.coerceAtLeast(0))
         }
         adapter.setOnItemClickListener { _, position ->
             binding.root.haptic(Haptic.TICK)

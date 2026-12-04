@@ -16,6 +16,8 @@ import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
@@ -117,7 +119,7 @@ class EditProfileActivity : BaseActivity<ActivityEditProfileBinding>(ActivityEdi
     }
 
     override fun onSystemInsets(bars: Insets, ime: Insets) {
-        binding.header.updatePadding(top = resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._3sdp) + bars.top)
+        binding.header.updatePadding(top = resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._12sdp) + bars.top)
     }
 
     private fun bind(data: UserProfileResponse) {
@@ -274,8 +276,18 @@ class EditProfileActivity : BaseActivity<ActivityEditProfileBinding>(ActivityEdi
     private fun showOptions(key: String, title: String, options: List<String>, selected: Int) {
         if (options.isEmpty() || supportFragmentManager.findFragmentByTag(BottomOptions.TAG) != null) return
         binding.root.haptic()
+        val keyboardOpen = ViewCompat.getRootWindowInsets(binding.root)
+            ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+        currentFocus?.clearFocus()
         binding.root.hideKeyboard()
-        BottomOptions.newInstance(key, title, options, selected).show(supportFragmentManager, BottomOptions.TAG)
+        val sheet = BottomOptions.newInstance(key, title, options, selected)
+        if (keyboardOpen) {
+            binding.root.postDelayed({
+                if (!isFinishing && supportFragmentManager.findFragmentByTag(BottomOptions.TAG) == null) sheet.show(supportFragmentManager, BottomOptions.TAG)
+            }, 250)
+        } else {
+            sheet.show(supportFragmentManager, BottomOptions.TAG)
+        }
     }
 
     private fun listenOption(key: String, onPick: (Int) -> Unit) {
