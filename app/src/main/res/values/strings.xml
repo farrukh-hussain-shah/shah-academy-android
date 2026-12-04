@@ -141,7 +141,6 @@
     <string name="save_exam">Save · %1$s %2$s</string>
     <string name="exam_changed">Exam changed to %1$s · %2$s</string>
     <string name="exam_changed_body">Lectures, papers and tests are updated.</string>
-    <string name="search">Search</string>
     <string name="start_practice">Start your practice</string>
     <string name="start_practice_body">Take practice tests and improve your preparation.</string>
     <string name="practice_tools">Practice tools</string>

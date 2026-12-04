@@ -27,10 +27,6 @@ class PracticeFragment : BaseFragment<FragmentPracticeBinding>(FragmentPracticeB
             insets
         }
 
-        binding.btnSearch.setDebouncedClickListener {
-            it.haptic()
-            comingSoon()
-        }
         binding.toolPapers.setup(R.drawable.ic_tool_paper, R.string.past_papers, R.string.previous_exam_questions) {
             start<PastPapersActivity>()
         }
